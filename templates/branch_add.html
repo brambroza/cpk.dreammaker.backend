@@ -1,0 +1,1109 @@
+{% extends 'base.html' %}
+
+{% block content_1 %}
+
+
+<style type="text/css">
+	.myprofile_panel {
+		width: 100%;
+		height: 100%;
+		padding: 15px;
+		padding-top: 30px;
+		background: #f8f8fb;
+		display: flex;
+		justify-content: center;
+	}
+	.myprofile_field {
+		width: 100%;
+		border-radius: 8px;
+		/*border: 1px solid #0005;*/
+		padding: 15px 15px;
+		background: #fff;
+		box-shadow: 0px 10px 5px 0px #f8f8fb;
+	}
+
+	.field_input {
+		margin: 18px 0px;
+	}
+
+	.field_input label {
+		padding-bottom: 15px;
+		font-size: 14px;
+	}
+
+	#submit {
+			color: #fff;
+			background: #00a1ff;
+			border: 0px;
+			cursor: pointer;
+	}
+
+	.field_input input {
+		margin-top: 5px;
+		display: block;
+		width: 350px;
+		height: 40px;
+		outline: none;
+		border: 1px solid #0002;
+		border-radius: 8px;
+		padding: 0px 15px;
+		font-size: 12px;
+
+	}
+
+	.field_input textarea {
+
+		margin-top: 5px;
+		display: block;
+		width: 350px;
+		height: 60px;
+		outline: none;
+		border: 1px solid #0002;
+		border-radius: 8px;
+		padding: 0px 10px;
+		padding-top: 5px;
+		font-size: 16px;
+		resize: none;
+	}
+
+	.field_input input:focus {
+		border: 1px solid #2196f3;
+		transition: 0.35s;
+		background: #fff;
+		color: #2196f3;
+		box-shadow: 2px 5px 10px 0px #0001;
+	}
+
+	#my_picture {
+		display: none;
+	}
+
+	.img_container {
+		width: 250px; height: 250px; 
+		border-radius: 8px; border: 1px solid #ccc; 
+		overflow: hidden; cursor: pointer;
+		position: relative;
+	}
+
+	.img_container img {
+		width: 100%; height: 100%;
+	}
+
+	.img_container:hover {
+		
+	}
+
+	.img_container:hover > .img_container:before{
+		background: #0002;
+	}
+
+	@media only screen and (min-width: 1024px) {  
+		.myprofile_panel {
+			width: 100%;
+		}
+
+		.myprofile_field {
+			width: 820px;
+			height: max-content;
+			border-radius: 8px;
+			/*border: 1px solid #0005;*/
+			padding: 40px 40px;
+			background: #fff;
+			box-shadow: 5px 10px 20px 0px #0001;
+		}
+
+		#submit {
+			width: 200px;
+		}
+
+	}
+
+
+</style>
+
+<style type="text/css">
+		.custom-select {
+
+		  position: relative;
+		  font-family: 'Prompt', sans-serif;
+		  width: 350px;
+		  position: relative;
+		  top: 5px;
+
+		}
+
+		.custom-select select {
+		  display: none; 
+		  font-family: 'Prompt', sans-serif;
+		  
+		}
+
+		.select-selected {
+		  background-color: #fff;
+		  font-family: 'Prompt', sans-serif;
+		  border-radius: 8px;
+		  border: 1px solid #0008;
+
+		}
+
+		.select-selected:after {
+		  position: absolute;
+		  font-family: 'Prompt', sans-serif;
+		  content: "";
+		  top: 18px;
+		  right: 10px;
+		  width: 0;
+		  height: 0;
+		  border: 6px solid #0005;
+		  border-color: #0008 transparent transparent transparent;
+
+		}
+
+		.select-selected.select-arrow-active:after {
+			font-family: 'Prompt', sans-serif;
+			border-color: transparent transparent #0008 transparent;
+			top: 9px;
+		}
+
+		.select-items div,.select-selected {
+			font-family: 'Prompt', sans-serif;
+			  color: #0009;
+			  padding: 8px 16px;
+			  border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+			  border: 1px solid #0003;
+			  cursor: pointer;
+
+		}
+
+		.select-items div {
+			font-family: 'Prompt', sans-serif;
+			  color: #0009;
+			  padding: 8px 16px;
+			  border-color: transparent transparent rgba(0, 0, 0, 0) transparent;
+			  border: 0.2px solid #0001;
+			  cursor: pointer;
+
+		}
+
+		.select-items {
+			font-family: 'Prompt', sans-serif;
+			  position: absolute;
+			  border-radius: 8px;
+			  background-color: #fff;
+
+			  top: 100%;
+			  left: 0;
+			  right: 0;
+			  color: #0009;
+			  z-index: 99;
+			  box-shadow: 5px 5px 10px 0px #0001;
+			  border-radius: 8px;
+			  overflow: hidden;
+		}
+
+		.select-hide {
+			font-family: 'Prompt', sans-serif;
+			border-radius: 8px;
+		    display: none;
+		}
+
+		.select-items div:hover, .same-as-selected {
+			font-family: 'Prompt', sans-serif;
+		    background-color: rgba(0, 0, 0, 0.1);
+
+		}
+</style>
+
+
+<div class="myprofile_panel">
+	<div class="myprofile_field" style="position: relative;">
+
+			<div style=" width: 100%;
+    height: 60px;
+    left: 0px;
+    display: flex;
+    top: -14px;
+    color: #fff;
+    font-weight: 00;
+    background: #005287;
+    position: absolute;
+    border-radius: 8px 8px 0px 0px;
+    align-items: center;
+    margin-left: 15;
+    padding-left: 20px; border-top: 4px solid #ffc600;"><h1 style="font-weight: 500;
+    font-size: 21px; ">เพิ่มข้อมูลและรหัสเข้าใช้งานบริษัท
+</h1>
+	
+	</div>
+		<form action="/branch_add" method="POST" enctype="multipart/form-data">
+
+			<div class="contianer_main_input">
+
+					<div>
+
+						<h1 style="font-size: 20px;font-weight: 500;">ข้อมูลสาขา</h1>
+
+
+						<style type="text/css">
+							#section .select-selected {
+								border-radius: 7px 0px 0px 7px;
+								height: 40px;
+								
+							}
+						</style>
+
+					
+						<div class="field_input ">
+							<label>สาขา</label>
+							<input class="contact_field" type="text" name="branch_name" id="branch_name" required>
+						</div>
+
+						<input class="contact_field" style="display: none;" type="text" name="branch_company_id" id="branch_company_id" value="{{company_id}}" >
+
+						<div>
+						<h1 style="font-size: 20px;font-weight: 500;">ข้อมูลที่อยู่</h1>
+
+						<div style="display: flex;">
+								<div class="field_input">
+									<label>เลขที่</label>
+									<input class="contact_field" type="text" name="number_address" id="number_address" required style="width: 90px;">
+								</div>
+								<div class="field_input" style="margin-left: 15px;">
+									<label>หมู่</label>
+									<input class="contact_field" type="text" name="group_address" id="group_address" required style="width: 70px; text-align: center;">
+								</div>
+								<div class="field_input" style="margin-left: 15px;">
+									<label>ถนน</label>
+									<input class="contact_field" type="text" name="road_name" id="road_name" required style="width: 159px;">
+								</div>
+						</div>
+
+						<div class="field_input">
+							<div style="display: flex;">
+								<div style="width: 100%;">
+									<label>ตำบล/แขวง</label>
+									<select id="Tambon" name="Tambon" placeholder="กรุณาเลือก..." required >
+									    <option value="">กรุณาเลือก...</option>
+									    {% for i in Tambon_list %}
+									    	<option value="{{ i['Tambon_id'] }}">{{ i['Tambon_name'] }}</option>
+									    {% endfor %}
+									 </select>
+							  	</div>
+
+							  	<script type="text/javascript">
+
+									$(document).ready(function () {
+									      var Tambon = $('#Tambon').selectize({
+									          sortField: 'text'
+									      });
+									  });
+
+								</script>
+
+						    </div>
+						</div>
+
+						<div class="field_input">
+							<div style="display: flex;">
+								<div style="width: 100%;">
+									<label>เขต/อำเภอ</label>
+									<select id="District" name="District" placeholder="กรุณาเลือก..." required >
+									    <option value="">กรุณาเลือก...</option>
+									    {% for i in District_list %}
+									    	<option value="{{ i['District_id'] }}">{{ i['District_name'] }}</option>
+									    {% endfor %}
+									 </select>
+							  	</div>
+
+							  	<script type="text/javascript">
+
+									$(document).ready(function () {
+									      var District = $('#District').selectize({
+									          sortField: 'text'
+									      });
+									  });
+
+								</script>
+
+						    </div>
+						</div>
+
+						<div class="field_input">
+							<div style="display: flex;">
+								<div style="width: 100%;">
+									<label>จังหวัด</label>
+									<select id="Province" name="Province" placeholder="กรุณาเลือก..." required >
+									    <option value="">กรุณาเลือก...</option>
+									    {% for i in Province_list %}
+									    	<option value="{{ i['Province_id'] }}">{{ i['Province_name'] }}</option>
+									    {% endfor %}
+									 </select>
+							  	</div>
+
+							  	<script type="text/javascript">
+
+									$(document).ready(function () {
+									      var Province = $('#Province').selectize({
+									          sortField: 'text'
+									      });
+									  });
+
+								</script>
+
+						    </div>
+						</div>
+
+						<div class="field_input">
+							<div style="display: flex;">
+								<div style="width: 100%;">
+									<label>รหัสไปรษณีย์</label>
+									<select id="PostCode" name="PostCode" placeholder="กรุณาเลือก..." required >
+									    <option value="">กรุณาเลือก...</option>
+									    {% for i in Postcode_list %}
+									    	<option value="{{ i }}">{{ i }}</option>
+									    {% endfor %}
+									 </select>
+							  	</div>
+
+							  	<script type="text/javascript">
+
+									$(document).ready(function () {
+									      var PostCode = $('#PostCode').selectize({
+									          sortField: 'text'
+									      });
+									  });
+
+
+								</script>
+
+						    </div>
+						</div>
+					</div>
+
+
+
+					</div>
+
+					<div >
+
+						<h1 style="font-size: 20px; visibility: hidden;">S</h1>
+
+
+						<div style="display: flex;">
+							<div class="field_input">
+								<label>รูปภาพแผนที่</label>
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg_map()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/Product_sample_icon_picture.png') }}" id="img_map_show" style="visibility: hidden;">
+								</div>
+								<input type="file" name="branch_company_map" id="branch_company_map" style="width: 90px; display:none;" onchange="img_map_uchange()">
+							</div>
+						</div>
+						<style type="text/css">
+							.img_container_menu {
+								width: 100%;
+								height: 100%;
+								visibility: hidden;
+								background: #0004;
+								position: absolute;
+								display: flex;
+								justify-content: center;
+								align-items: center;
+							}
+							.img_container_menu i {
+								font-size: 30px;
+								color: #fff;
+							}
+							.img_container:hover > .img_container_menu {
+								visibility: visible;
+							}
+							
+						</style>
+
+						<script type="text/javascript">
+
+							function get_upimg_map() {
+									document.getElementById('branch_company_map').click();
+								}
+
+								function img_map_uchange() {
+									const [file] = document.getElementById('branch_company_map').files;
+									if (file) {
+										document.getElementById('img_map_show').style.visibility = 'visible';
+									    document.getElementById('img_map_show').src = URL.createObjectURL(file);
+									 }
+								}
+						</script>
+					</div>
+
+				</div>
+
+				<div style="display: flex;">
+					
+
+				</div>
+
+				<style type="text/css">
+							.box_branch {
+								box-shadow: inset 0px 0px 24px #cee8ff;
+								 padding: 10px 25px;
+								  border-radius: 7px;
+								  display: flex;
+								  align-items: center;
+								justify-content: space-between;
+							}
+							.box_branch:hover {
+								box-shadow: inset 0px 0px 24px #a3d4ff;
+								transition: 0.5s;
+							}
+
+							.sub_branch {
+								padding-left: 20px;
+								padding-right: 10px;
+								overflow: hidden;
+
+							}
+
+							.sub_branch_box::before {
+								display: flex;
+							    position: absolute;
+							    content: "";
+							    top: 5px;
+							    left: -5px;
+							    width: 24px;
+							    height: 17px;
+							    border-bottom: 1px solid #008dcd;
+							    border-radius: 0px 0px 0px 5px;
+							    border-left: 1px solid #008dcd;
+							}
+
+							.sub_branch_box {
+								position: relative;
+								padding: 10px;
+    							padding-left: 25px;
+/*    							border-bottom: 1px solid #00000036;*/
+								display: flex;
+								width: 100%;
+								justify-content: space-between;
+
+							}
+
+							.chevron_branch {
+								margin-right: 5px;
+							    border-radius: 50%;
+							    width: 30px;
+							    height: 30px;
+							    background: #7bdaff;
+							    color: #fff;
+							    display: flex;
+							    font-size: 14px;
+							    justify-content: center;
+							    align-items: center;
+							    cursor: pointer;
+							}
+
+							.sub_branch_box .de_but {
+								    display: flex;
+								    justify-content: center;
+								    align-items: center;
+								    width: 25px;
+								    height: 25px;
+								    background: #ff6363;
+								    color: #fff;
+								    font-size: 15px;
+								    cursor: pointer;
+								    border-radius: 15px;
+							}
+
+							.sub_branch_box span {
+								width: 100%;
+							}
+						</style>
+
+				<!-- <h1 style="font-size: 22px; font-weight: 500;">สาขา</h1> -->
+				<!-- <div>
+					<div class="box_branch" >
+						<div style="display: flex; align-items: center;">
+							<div class="chevron_branch" id="chevron_branch" onclick="open_branch()"><i class="fas fa-chevron-right" id="chevron_branch_i"></i></div>
+							<span>รายละเอียดสาขา</span>
+						</div>
+						<div style="display: flex; align-items: center;">
+							<a style="display: flex; align-items: center; cursor: pointer;">
+								<div class="chevron_branch" style="width: 20px; height: 20px;" onclick="add_branch()"><i class="fas fa-plus"></i></div>
+								<span style="color: #58d0ff;">เพิ่มสาขา</span>
+							</a>
+						</div>
+					</div>
+					<div class="sub_branch" id="sub_branch">
+						<div class="sub_branch_box"><span>สาขา 2</span><div class="de_but"><i class="fas fa-minus"></i></div></div>
+						<div class="sub_branch_box"><span>สาขา 3</span><div class="de_but"><i class="fas fa-minus"></i></div></div>
+						<div class="sub_branch_box"><span>สาขา 4</span><div class="de_but"><i class="fas fa-minus"></i></div></div>
+						<div class="sub_branch_box"><span>สาขา 5 สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2 สาขา 5 สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2 สาขา 5 สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2สาขา 2 </span><div class="de_but"><i class="fas fa-minus"></i></div></div>
+					</div>
+				</div> -->
+
+				<!-- <script type="text/javascript">
+					function add_bra
+					function open_branch() {
+						if (document.getElementById('sub_branch').style.maxHeight != '0px'){
+							document.getElementById('chevron_branch_i').style.transition = '0.2s';
+						  	document.getElementById('chevron_branch_i').style.transform = 'rotate(0deg)';
+					      	document.getElementById('sub_branch').style.maxHeight = '0px';
+					      	document.getElementById('sub_branch').style.transition = '0.2s';
+					    } else {
+					    	document.getElementById('chevron_branch_i').style.transition = '0.2s';
+					      	document.getElementById('chevron_branch_i').style.transform = 'rotate(90deg)';
+					      	document.getElementById('sub_branch').style.maxHeight = "max-content";
+					      	document.getElementById('sub_branch').style.transition = '0.2s';
+					    } 
+					}
+
+				</script> -->
+
+
+						
+
+		<div class="field_input">
+			<label style="visibility: hidden;">S</label>
+			<input type="text" name="branch_address" id="branch_address" style="display: none;">
+			<input type="submit" name="submit" id="submit_inp" value="Save" style="display: none;">
+			<input type="button" id="submit" name="" value="Save" onclick="save()">
+		</div>
+
+		</form>
+	</div>
+</div>
+
+<div class="add_product_new_panel" id="add_product_new_panel" style="display:; top: 0px; right: 0px; width: 100vw;  height: 100vh; display: none; position: fixed; z-index: 100; background: #0008; justify-content: center; align-items: center;">
+	<div style="width: 40%; height: 95%; background: #fff; box-shadow: 10px 10px 15px 0px #0002; border-radius: 8px; padding: 40px 50px; overflow: auto;" class="panel_sub">
+		<div>
+			<div style="display: flex;">
+				<div style="width: 100%;">	
+					<h1>เพิ่มของประเภทกิจการ</h1>
+
+				<div class="field_input">
+						<div style="display: flex;">
+							<div style="width: 100%;">
+								<label>ชื่อของประเภทกิจการ</label>
+								<input type="text" name="Type_name" id="Type_name" style="width: 100%;">
+						  	</div>
+
+					    </div>
+				</div>
+
+	<script type="text/javascript">
+		function save() {
+
+			document.getElementById('branch_address').value = document.getElementById('road_name').value + '-/-' + document.getElementById('group_address').value + '-/-' + document.getElementById('number_address').value + '-/-' + document.getElementById('Tambon').value + '-/-' + document.getElementById('District').value + '-/-' + document.getElementById('Province').value + '-/-' + document.getElementById('PostCode').value;
+
+	        document.getElementById('submit_inp').click();
+	        document.getElementById('loading_page').style.display = 'flex';
+	        setTimeout(function() {
+	            document.getElementById('loading_page').style.display = 'none';
+	        }, 1000);
+
+		}
+		function add_product_new_panel_cancel() {
+        	document.getElementById('add_product_new_panel').style.display = 'none';
+        }
+        function confirm_add_new_product() {
+
+        	var fd = new FormData();
+            fd.append('type_name', document.getElementById('Type_name').value);
+            jQuery.ajax({
+                type: 'POST',
+                url:"/_company_type_add",
+                data: fd,
+                processData: false,
+                contentType: false,
+                success: function(data) {
+                	// document.getElementById('customer_id').value = data.Contact_ID;
+                	v = document.getElementById('customer_category');
+		        	v.selectize.addOption({value: data.ID, text: data.name });
+					v.selectize.addItem(data.ID);
+					document.getElementById('add_product_new_panel').style.display = 'none';
+        		}
+            });
+
+        }
+
+		function show_input_another() {
+			if (document.getElementById('header_อื่นๆ').checked){
+				document.getElementById('another_input').style.display = '';
+			} else {
+				document.getElementById('another_input').style.display = 'none';
+			}
+		}
+
+		function Contact_new() {
+		if (document.getElementById('add_product_new_panel').style.display == 'none') {
+			document.getElementById('add_product_new_panel').style.display = 'flex'; 
+
+		} else {
+			document.getElementById('add_product_new_panel').style.display = 'none'; 
+		}
+	}
+	</script>
+	</div>
+			</div>
+			<div style="display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;">
+				<button style="border-radius: 5px;
+    width: 120px;
+    height: 40px;
+    background: #1ebdfd;
+    cursor: pointer;
+    border: 0px;
+    color: #fff;
+    font-size: 14px;" onclick="confirm_add_new_product()">Save</button>
+				<button style="border-radius: 5px;
+    width: 120px;
+    height: 40px;
+    background: #a8a8a8;
+    cursor: pointer;
+    border: 0px;
+    color: #fff;
+    margin-left: 15px;" onclick="add_product_new_panel_cancel()">Cancel</button>
+			</div>
+			
+
+		</div>
+		
+	</div>
+</div>
+
+<style type="text/css">
+	.selectize-control {
+		margin-top: 5px !important;
+		
+
+	}
+
+	.selectize-control.single {
+		width: 100% !important;
+	}
+
+	.selectize-control.single .selectize-input, .selectize-control.single .selectize-input input {
+	    display: flex !important;
+	    /* justify-content: center; */
+	    align-items: center !important;
+		padding: 0px !important;
+		padding-left: 15px !important;
+		border-radius: 8px !important;
+		height: 40px !important;
+	}
+
+	.selectize-control.single .selectize-input input {
+		padding-left: 0px !important;
+	}
+
+	.selectize-control.single .selectize-input-active, .selectize-control.single .selectize-input-active input {
+	    display: flex !important;
+	    /* justify-content: center; */
+	    align-items: center !important;
+		padding: 0px !important;
+		height: 15px !important;
+		padding-left: 15px !important;
+		border-radius: 8px !important;
+	}
+			.checkdiesease {
+				background: #0005;
+				width: 80px;
+				height: 30px;
+				border-radius: 25px;
+
+			}
+
+			.btn-view {
+				text-decoration: none;
+				cursor: pointer;
+				padding: 15px;
+				color: #fff;
+				background: #ffbc00;
+				border-radius: 8px;
+				box-shadow: 10px 10px 5px 0px #0001;
+			}
+
+			.btn-view:hover {
+				background: #ffbc00;
+			}
+
+			.member-panel {
+				padding: 15px;
+
+			}
+
+			.tree-view-panel {
+				padding: 25px;
+				height: 80vh;
+   				overflow: hidden;
+   				/*border-bottom: 1px solid #ccc;*/
+			}
+
+			.example .tf-nc {
+			  /* css here */
+			  
+			}
+
+			.tf-custom .tf-nc:before,
+			.tf-custom .tf-nc:after {
+			  /* css here */
+			}
+
+			.tf-custom li li:before {
+			  /* css here */
+			}
+
+
+			.tf-tree .tf-nc, .tf-tree .tf-node-content {
+			    border: 0.0625em solid #000;
+			    display: inline-block;
+			    padding: 2.5em 3em;
+			    position: relative;
+			}
+
+			.tf-tree * {
+			    box-sizing: border-box;
+			    margin: 0;
+			    padding: 0;
+			}
+
+			.tf-tree {
+			    font-size: 7px;
+			    overflow: auto;
+			    display: flex;
+			    justify-content: center;
+			    align-items: center;
+			}
+
+			.tf-tree li {
+			    align-items: center;
+			    display: flex;
+			    flex-direction: column;
+			    flex-wrap: wrap;
+			    padding: 0 1em;
+			    position: relative;
+			}
+
+			.tf-tree .tf-nc, .tf-tree .tf-node-content {
+			    border: 0.0625em solid #000;
+			    display: inline-block;
+			    padding: 0.5em 1em;
+			    position: relative;
+			}
+
+			.tf-tree ul {
+			    display: inline-flex;
+			}
+
+			.tf-tree li li:last-child:before {
+			    left: auto;
+			    max-width: calc(50% + 0.0625em);
+			    right: calc(50% - 0.03125em);
+			}
+
+			.tf-tree li li:before {
+			    border-top: 0.0625em solid #000;
+			    content: "";
+			    display: block;
+			    height: 0.0625em;
+			    left: -0.03125em;
+			    position: absolute;
+			    top: -1.03125em;
+			    width: 100%;
+			}
+
+			.tf-tree .tf-nc:after, .tf-tree .tf-node-content:after {
+			    top: calc(100% + 0.03125em);
+			}
+
+			.tf-tree .tf-nc:after, .tf-tree .tf-nc:before, .tf-tree .tf-node-content:after, .tf-tree .tf-node-content:before {
+			    border-left: 0.0625em solid #000;
+			    content: "";
+			    display: block;
+			    height: 1em;
+			    left: calc(50% - 0.03125em);
+			    position: absolute;
+			    width: 0.0625em;
+			}
+
+	@media only screen and (min-width: 1024px) {  
+		.tf-tree {
+			    font-size: 16px;
+			    overflow: auto;
+			}
+
+
+	}
+
+	.container-show {
+		    table-layout: fixed;
+		    padding: 0px;
+		    padding-right: 0px;
+		    padding-top: 0px;
+		    padding-bottom: 0px;
+		    width: 100%;
+		    text-align: center;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show tbody{
+			height: 10px;
+			overflow: hidden;
+		}
+
+		.container-show tbody tr{
+			background: #fff;
+			color: #393939;
+		}
+
+		.container-show thead th{
+			background: #fff;
+		}
+
+		.container-show thead th{
+			color: #393939; /* #393939*/
+		}
+
+		.container-show th, td {
+			padding: 8px;
+			border: 0.25px solid #e7e8e8;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+			font-family: 'supermarket';
+		}
+
+		.container-show thead tr:nth-child(1) th{
+			background: #00a0b9; /* #fff*/
+			border-radius: 0px 0px 0px 0px;
+			color: #fff; /* #393939 */
+			letter-spacing: 1px;
+		}
+
+		.container-show-sub {
+		    table-layout: fixed;
+		    padding-top: 0px;
+		    width: 100%;
+		    text-align: center;
+		    overflow: hidden;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show-sub tbody{
+			overflow: auto;
+		}
+
+		.container-show-sub tbody tr{
+			/*background: #00d1f1;*/
+			background: #f8f8f880;
+			color: #0008;
+		}
+
+		.container-show-sub tbody tr:nth-child(odd) {
+		    color: #0008;
+		    background: #f1f1f182;
+		    /*background: #ff7a7a;*/
+		}
+
+		.container-show-sub thead tr{
+
+			height: 0px;
+		}
+
+		.container-show-sub thead th{
+			color: #fff;
+		}
+
+		.container-show-sub th, td {
+			padding: 5px;
+			border: 0.25px solid #fff;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+		}
+
+		.container-show-sub td a{
+			font-family: 'supermarket';
+			text-decoration: none;
+			color: #00a0b9;
+			cursor: pointer;
+		}
+
+		.container-show-sub td a:hover{
+			transition: 0.2s;
+			color: #3fe4ff;
+		}
+
+		.table-container {
+			padding: 10px; 
+			display: flex;
+
+		}
+
+		@media only screen and (max-width: 1024px) {  
+			.container-show {
+			    table-layout: fixed;
+			    padding: 0px;
+			    padding-right: 0px;
+			    padding-top: 0px;
+			    padding-bottom: 0px;
+			    width: 100%;
+			    text-align: center;
+			    border-collapse: separate;
+			    text-indent: initial;
+			    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+			}
+
+			.container-show tbody{
+				height: 10px;
+				overflow: hidden;
+			}
+
+			.container-show tbody tr{
+				background: #fff;
+				color: #393939;
+			}
+
+			.container-show thead th{
+				background: #fff;
+			}
+
+			.container-show thead th{
+				color: #393939; /* #393939*/
+			}
+
+			.container-show th, td {
+				padding: 8px;
+				border: 0.25px solid #e7e8e8;
+				border-collapse: collapse;
+				border-radius: 0px;
+				font-size: 14px;
+				text-decoration: none;
+				font-family: 'supermarket';
+			}
+
+			.container-show thead tr:nth-child(1) th{
+				background: #00a0b9; /* #fff*/
+				border-radius: 0px 0px 0px 0px;
+				color: #fff; /* #393939 */
+				letter-spacing: 1px;
+			}
+
+			.container-show-sub {
+			    table-layout: fixed;
+			    padding-top: 0px;
+			    width: 100%;
+			    text-align: center;
+			    overflow: hidden;
+			    border-collapse: separate;
+			    text-indent: initial;
+			    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+			}
+
+			.container-show-sub tbody{
+				overflow: auto;
+			}
+
+			.container-show-sub tbody tr{
+				/*background: #00d1f1;*/
+				background: #f8f8f880;
+				color: #0008;
+			}
+
+			.container-show-sub tbody tr:nth-child(odd) {
+			    color: #0008;
+			    background: #f1f1f182;
+			    /*background: #ff7a7a;*/
+			}
+
+			.container-show-sub thead tr{
+				height: 0px;
+			}
+
+			.container-show-sub thead th{
+				color: #fff;
+			}
+
+			.container-show-sub th, td {
+				padding: 5px;
+				border: 0.25px solid #fff;
+				border-collapse: collapse;
+				border-radius: 0px;
+				font-size: 13px;
+				text-decoration: none;
+			}
+
+
+			.container-show-sub td a{
+				font-family: 'supermarket';
+				text-decoration: none;
+				color: #00a0b9;
+				cursor: pointer;
+			}
+
+			.container-show-sub td a:hover{
+				transition: 0.2s;
+				color: #3fe4ff;
+			}
+
+			.table-container {
+				padding: 0px; 
+				display: flex;
+			}
+
+			.container-btn-bar {
+				padding: 9px;
+				justify-content: flex-end;
+				align-items: center;
+			}
+		}
+
+		.container-btn-bar {
+			padding: 10px;
+			height: 50px; 
+			display: flex; 
+			width: 100%;
+		}
+
+		.create_order_btn span {
+			margin-left: 8px;
+		}
+
+		.create_order_btn {
+			text-align: center;
+			display: flex;
+			justify-content: center;
+			font-size: 15px;
+			width: 185px;
+			padding: 15px 10px;
+			height: 35px;
+			background: #16cff9;
+			border-radius: 8px;
+			text-decoration: none;
+			align-items: center;
+			color: #fff;
+		}
+
+		.create_order_btn:hover {
+			background: #42dcff;
+			transition: 0.2s;
+		}
+
+		.create_order_btn:active {
+			background: #16cff9;
+			transition: 0.2s;
+		}
+
+		</style>
+
+{% endblock %}

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>Dreamthai</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <link rel="icon" href="{{ url_for('static', filename='images/logo2.png') }}">
+
+  <!-- Fonts (ใช้เท่าที่จำเป็น) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome v6 (ใช้ตัวเดียวพอ ไม่ชนกัน) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- DataTables -->
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.dataTables.min.css">
+
+  <!-- Selectize -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/css/selectize.bootstrap3.min.css" integrity="sha256-ze/OEYGcFbPRmvCnrSeKbRTtjG4vGLHXgOqsyLFTRjg=" crossorigin="anonymous" />
+
+  <style>
+    :root{
+      --brand-900:#061e6c;
+      --brand-700:#0b2e8c;
+      --brand-500:#1f6bff;
+
+      --bg:#f5f8ff;
+      --card:#ffffff;
+      --line:#e7eefc;
+
+      --text-900:#0f1f3d;
+      --text-600:#5b6b8a;
+
+      --sidebar: 250px;
+      --sidebar-collapsed: 70px;
+      --header: 72px;
+
+      --radius: 14px;
+      --shadow: 0px 10px 30px rgba(16, 36, 74, 0.10);
+      --shadow-soft: 0px 6px 20px rgba(16, 36, 74, 0.08);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:"Prompt", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text-900);
+      overflow-x:hidden;
+    }
+
+    a{ text-decoration:none; color:inherit; }
+
+    /* ===== Layout ===== */
+    #bar-btn{ display:none; }
+
+    .slidenavbar{
+      position:fixed;
+      top:0; left:0;
+      height:100vh;
+      width:var(--sidebar);
+      padding: 16px 14px;
+      padding-top:  11px;
+      background: linear-gradient(180deg, var(--brand-900) 0%, var(--brand-700) 100%);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      z-index:1200;
+      overflow:auto;
+      transition: width .25s ease, transform .25s ease, left .25s ease;
+    }
+
+    .container_content{
+      min-height:100vh;
+      margin-left:var(--sidebar);
+      background:var(--bg);
+      padding-top: calc(var(--header) + 12px);
+      transition: margin-left .25s ease;
+    }
+
+    .header{
+      position:fixed;
+      top:0;
+      left:var(--sidebar);
+      width: calc(100% - var(--sidebar));
+      height:var(--header);
+      background:#fff;
+      box-shadow: var(--shadow-soft);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 0 18px;
+      z-index:1300;
+      transition: left .25s ease, width .25s ease;
+    }
+
+    /* เมื่อยุบ sidebar บน desktop */
+    #bar-btn:checked + .slidenavbar{
+      width: var(--sidebar-collapsed);
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    #bar-btn:checked ~ .container_content{
+      margin-left: var(--sidebar-collapsed);
+    }
+    #bar-btn:checked ~ .container_content .header{
+      left: var(--sidebar-collapsed);
+      width: calc(100% - var(--sidebar-collapsed));
+    }
+
+    /* ===== Sidebar Menu ===== */
+    .menunav ul{ margin:0; padding:0; list-style:none; }
+    .menunav .section-label{
+      margin: 14px 10px 6px;
+      font-size: 10px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: rgba(219,232,255,.85);
+    }
+    .menunav hr{
+      border:0;
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: 12px 8px;
+    }
+
+    .menunav a{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color:#dbe8ff;
+      transition: all .18s ease;
+    }
+    .menunav a i{
+      width: 22px;
+      color:#9ec9ff;
+      font-size: 16px;
+      display:flex;
+      justify-content:center;
+    }
+    .menunav a span{
+      font-weight:600;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .menunav a:hover{
+      background: rgba(255,255,255,.12);
+      transform: translateX(2px);
+      color:#fff;
+    }
+    .menunav a.active{
+      background: rgba(31,107,255,.95);
+      color:#fff;
+      box-shadow: 0px 10px 20px rgba(31,107,255,.20);
+    }
+    .menunav a.active i{ color:#fff; }
+
+    /* collapse: ซ่อนข้อความ */
+    #bar-btn:checked + .slidenavbar .menunav a{
+      justify-content:center;
+    }
+    #bar-btn:checked + .slidenavbar .menunav a span{
+      display:none;
+    }
+
+    /* ===== Header Buttons ===== */
+    .left-header{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo{
+      width: 200px;
+      max-width: 40vw;
+      height:auto;
+      display:block;
+    }
+
+    .sidebar_toggle{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand-500) 0%, #4b9aff 100%);
+      color:#fff;
+      font-weight:700;
+      box-shadow: 0px 10px 20px rgba(31,107,255,.25);
+      user-select:none;
+      cursor:pointer;
+    }
+    .sidebar_toggle .toggle_text{
+      font-size: 12px;
+      letter-spacing:.3px;
+    }
+
+    .right-header{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+    }
+    .nav-bar-divier{
+      width:0;
+      height:34px;
+      border-right: 1px solid #e3e6f0;
+    }
+
+    .user-profile-show{
+      position:relative;
+      display:flex;
+      align-items:center;
+    }
+    .login-butt{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f0f6ff;
+      border: 1px solid #e1ecff;
+      cursor:pointer;
+    }
+    .login-butt span{
+      font-size: 14px;
+      color: #334155;
+      font-weight:600;
+    }
+    .avatar{
+      overflow:hidden;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#fff;
+    }
+    .avatar img{ width:auto; height:100%; }
+
+    .User-menu{
+      width: 180px;
+      background:#fff;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      border: 1px solid var(--line);
+    }
+    .User-menu ul{ margin:0; padding:6px; list-style:none; }
+    .User-menu a{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 10px;
+      border-radius: 10px;
+      color: var(--brand-500);
+      font-weight:600;
+      transition: .15s;
+    }
+    .User-menu a:hover{
+      background: var(--brand-500);
+      color:#fff;
+    }
+
+    /* ===== Content ===== */
+    .content{
+      padding: 18px;
+      overflow:auto;
+      min-height: calc(100vh - var(--header) - 12px);
+    }
+
+    /* ===== Drawer (ของเดิมคุณ + จัดให้เนียน) ===== */
+    .drawer_overlay{
+      position:fixed;
+      inset:0;
+      background: rgba(8, 20, 50, 0.45);
+      display:none;
+      align-items:flex-end;
+      justify-content:flex-end;
+      z-index:2000;
+    }
+    .drawer_overlay.open{ display:flex; }
+    .drawer_panel{
+      width:min(720px, 92vw);
+      height:100vh;
+      background:#fff;
+      box-shadow: -10px 0px 30px rgba(0,0,0,.2);
+      display:flex;
+      flex-direction:column;
+      animation: drawer_in .25s ease;
+    }
+    .drawer_header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background:#f6f9ff;
+    }
+    .drawer_title{ font-size:16px; font-weight:800; }
+    .drawer_close{
+      background:#e8f1ff;
+      border:0;
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      cursor:pointer;
+      color: var(--brand-500);
+    }
+    .drawer_body{ padding: 16px 18px; overflow:auto; }
+    .drawer_open{ overflow:hidden; }
+    @keyframes drawer_in{ from{ transform:translateX(100%);} to{transform:translateX(0);} }
+
+    /* ===== DataTables (ให้ดูโปรขึ้น) ===== */
+    table.dataTable tbody th, table.dataTable tbody td{ padding: 8px 10px !important; }
+    table thead{ background: var(--brand-900); color:#fff; }
+    table thead th{ text-align:center; font-weight:700; }
+    table.dataTable thead > tr > th.sorting:before,
+    table.dataTable thead > tr > th.sorting:after,
+    table.dataTable thead > tr > th.sorting_asc:before,
+    table.dataTable thead > tr > th.sorting_asc:after,
+    table.dataTable thead > tr > th.sorting_desc:before,
+    table.dataTable thead > tr > th.sorting_desc:after{ display:none !important; }
+
+    .dt_top{ padding: 0 18px; }
+    .dt_bottom{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 12px 18px 18px 18px;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .dt_pager{ display:flex; align-items:center; gap:10px; }
+    .dataTables_wrapper .dataTables_paginate .paginate_button{
+      background:#e8f1ff !important;
+      border:0 !important;
+      border-radius: 10px !important;
+      padding: 6px 12px !important;
+      margin: 0 3px !important;
+      color: var(--brand-500) !important;
+    }
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover{
+      background: var(--brand-500) !important;
+      color:#fff !important;
+    }
+    .dataTables_wrapper .dataTables_filter input{
+      border:1px solid #cfe2ff;
+      border-radius: 10px;
+      padding: 8px 10px;
+      outline:none;
+    }
+    .dataTables_wrapper .dataTables_length select{
+      border:1px solid #cfe2ff;
+      border-radius: 10px;
+      padding: 6px 10px;
+      background:#f6f9ff;
+      color: var(--brand-500);
+      cursor:pointer;
+    }
+
+    /* ===== Overlay สำหรับ Mobile Sidebar ===== */
+    .body_overlay{
+      position:fixed;
+      inset:0;
+      background: rgba(8,20,50,.45);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .2s ease;
+      z-index:1100;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 920px){
+      :root{ --header: 64px; --sidebar: 230px; }
+      .brand-logo{ width: 170px; }
+      .container_content{ padding-top: calc(var(--header) + 10px); }
+    }
+
+    /* มือถือ: sidebar เป็น drawer สไลด์ */
+    @media (max-width: 820px){
+      .header{
+        left:0;
+        width:100%;
+        padding: 0 12px;
+      }
+      .container_content{
+        margin-left:0;
+        padding-top: calc(var(--header) + 10px);
+      }
+      /* default ปิด sidebar */
+      .slidenavbar{
+        transform: translateX(-105%);
+        width: 240px;
+      }
+      /* เปิดเมื่อ checked */
+      #bar-btn:checked + .slidenavbar{
+        transform: translateX(0);
+        width: 240px;
+      }
+      #bar-btn:checked ~ .container_content{
+        margin-left:0;
+      }
+      #bar-btn:checked ~ .container_content .header{
+        left:0;
+        width:100%;
+      }
+      #bar-btn:checked ~ .body_overlay{
+        opacity:1;
+        pointer-events:auto;
+      }
+      /* ยกเลิกโหมด collapse บนมือถือ (ให้เห็น label เสมอ) */
+      #bar-btn:checked + .slidenavbar .menunav a{
+        justify-content:flex-start;
+      }
+      #bar-btn:checked + .slidenavbar .menunav a span{
+        display:inline-flex;
+      }
+      .sidebar_toggle .toggle_text{ display:none; }
+      .login-butt span{ display:none; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ transition:none !important; animation:none !important; }
+    }
+  </style>
+
+  <script>
+    function checked_bars() {
+      if (document.getElementById("bar-btn").checked) {
+        localStorage.setItem('checked_status', 'true');
+      } else {
+        localStorage.setItem('checked_status', 'false');
+      }
+    }
+
+    // autocomplete เดิมของคุณ (คงไว้)
+    function autocomplete(inp, arr) {
+      var currentFocus;
+      inp.addEventListener("input", function() {
+        var a, b, i, val = this.value;
+        closeAllLists();
+        if (!val) { return false; }
+        currentFocus = -1;
+        a = document.createElement("DIV");
+        a.setAttribute("id", this.id + "autocomplete-list");
+        a.setAttribute("class", "autocomplete-items");
+        this.parentNode.appendChild(a);
+        for (i = 0; i < arr.length; i++) {
+          if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+            b = document.createElement("DIV");
+            b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
+            b.innerHTML += arr[i].substr(val.length);
+            b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+            b.addEventListener("click", function() {
+              inp.value = this.getElementsByTagName("input")[0].value;
+              closeAllLists();
+            });
+            a.appendChild(b);
+          }
+        }
+      });
+
+      inp.addEventListener("keydown", function(e) {
+        var x = document.getElementById(this.id + "autocomplete-list");
+        if (x) x = x.getElementsByTagName("div");
+        if (e.keyCode == 40) {
+          currentFocus++;
+          addActive(x);
+        } else if (e.keyCode == 38) {
+          currentFocus--;
+          addActive(x);
+        } else if (e.keyCode == 13) {
+          e.preventDefault();
+          if (currentFocus > -1) { if (x) x[currentFocus].click(); }
+        }
+      });
+
+      function addActive(x) {
+        if (!x) return false;
+        removeActive(x);
+        if (currentFocus >= x.length) currentFocus = 0;
+        if (currentFocus < 0) currentFocus = (x.length - 1);
+        x[currentFocus].classList.add("autocomplete-active");
+      }
+      function removeActive(x) {
+        for (var i = 0; i < x.length; i++) x[i].classList.remove("autocomplete-active");
+      }
+      function closeAllLists(elmnt) {
+        var x = document.getElementsByClassName("autocomplete-items");
+        for (var i = 0; i < x.length; i++) {
+          if (elmnt != x[i] && elmnt != inp) x[i].parentNode.removeChild(x[i]);
+        }
+      }
+      document.addEventListener("click", function (e) { closeAllLists(e.target); });
+    }
+  </script>
+</head>
+
+<body>
+  <input type="checkbox" name="bar" id="bar-btn" onchange="checked_bars()" />
+
+  <!-- Sidebar -->
+  <aside class="slidenavbar" id="slidenavbar" role="navigation" aria-label="Sidebar">
+	
+    <nav class="menunav">
+      <ul>
+		<div>
+
+	 <img id="logo1" class="brand-logo" src="{{ url_for('static', filename='images/logo2.png') }}" alt="Logo" />
+
+	</div>
+	  <div class="section-label">overview</div>
+        <li>
+          <a href="/dashboard" id="menu-1">
+            <i class="fa-solid fa-chart-pie"></i><span>Dashboard</span>
+          </a>
+        </li>
+
+        {% if session['user_role'] == 'R0001' %}
+          <hr>
+          <div class="section-label">จัดการผู้ใช้งาน</div>
+          <li><a href="/user_management" id="menu-2"><i class="fa-solid fa-users"></i><span>ข้อมูลผู้ใช้งาน</span></a></li>
+          <li><a href="/employee_data_list" id="menu-29"><i class="fa-solid fa-user-tie"></i><span>ข้อมูลพนักงาน</span></a></li>
+        {% endif %}
+
+        <hr>
+        <div class="section-label">จัดการบริษัท</div>
+        {% if session['user_role'] == 'R0001' or session['user_role'] == 'R0002' %}
+          <li><a href="/company" id="menu-3"><i class="fa-solid fa-building"></i><span>ข้อมูลบริษัท</span></a></li>
+        {% endif %}
+        <li><a href="/carslist" id="menu-4"><i class="fa-solid fa-truck"></i><span>ข้อมูลรถ</span></a></li>
+
+        <hr>
+        <div class="section-label">Data</div>
+        {% if session['user_role'] == 'R0001' or session['user_role'] == 'R0002' %}
+          <li><a href="/tire_stock" id="menu-5"><i class="fa-solid fa-layer-group"></i><span>ข้อมูลยาง</span></a></li>
+        {% endif %}
+
+        {% if session['user_role'] == 'R0001' %}
+          <hr>
+          <div class="section-label">การจัดการ</div>
+          <li><a href="/brand_tire" id="menu-51"><i class="fa-solid fa-tag"></i><span>แบรนด์ยาง</span></a></li>
+          <li><a href="/brand_car" id="menu-52"><i class="fa-solid fa-car"></i><span>แบรนด์รถ</span></a></li>
+          <li><a href="/tire_size_setting" id="menu-53"><i class="fa-solid fa-ruler-combined"></i><span>ตั้งขนาดยาง</span></a></li>
+
+          <hr>
+          <div class="section-label">คลังสินค้า</div>
+          <li><a href="/stock" id="menu-9"><i class="fa-solid fa-cubes"></i><span>ข้อมูลคลังสินค้า</span></a></li>
+        {% endif %}
+
+        <hr>
+        <div class="section-label">Account</div>
+        <li><a href="/myprofile" id="menu-10"><i class="fa-solid fa-user"></i><span>My Profile</span></a></li>
+        <li><a href="/change_password" id="menu-11"><i class="fa-solid fa-key"></i><span>Change Password</span></a></li>
+        <li><a href="/logout"><i class="fa-solid fa-door-open"></i><span>Logout</span></a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div class="body_overlay" id="body_overlay"></div>
+
+  <!-- Main -->
+  <main class="container_content" id="container_content">
+    <header class="header">
+      <div class="left-header">
+       
+
+        <label for="bar-btn" id="bar-btn-ss" class="sidebar_toggle" aria-label="Toggle sidebar">
+          <i class="fa-solid fa-bars"></i>
+          <span class="toggle_text">Show / Hide</span>
+        </label>
+
+        <script>
+          // โหลดสถานะเดิม (เฉพาะหน้ากว้าง) กันมือถือเปิดเอง
+          (function(){
+            var saved = localStorage.getItem("checked_status");
+            if (saved === 'true' && window.matchMedia("(min-width: 821px)").matches) {
+              var bar = document.getElementById("bar-btn");
+              if (bar) bar.checked = true;
+            }
+          })();
+        </script>
+      </div>
+
+      <div class="right-header">
+        <div class="nav-bar-divier"></div>
+
+        <div class="user-profile-show">
+          {% if session['user_pic'] != '' %}
+            <a class="login-butt" onclick="show_user_menu()">
+              <div class="avatar">
+                <img src="{{ url_for('static', filename='images/users/' + session['user_id'] + '/' + session['user_pic']) }}" alt="user">
+              </div>
+              <span>{{ session['user_name'] }}</span>
+            </a>
+          {% else %}
+            <a class="login-butt" onclick="show_user_menu()">
+              <div class="avatar">
+                <img src="{{ url_for('static', filename='images/logo2.png') }}" alt="user">
+              </div>
+              <span>{{ session['user_name'] }}</span>
+            </a>
+          {% endif %}
+
+          <div class="User-menu" id="User-menu" style="display:none; position:absolute; top:calc(100% + 10px); right:0; z-index:1400;">
+            <ul>
+              <li><a href="/myprofile"><i class="fa-solid fa-user"></i>My Profile</a></li>
+              <li><a href="/change_password"><i class="fa-solid fa-key"></i>Change Password</a></li>
+              <li><a href="/logout" style="border-top:1px solid #e3e6f0;"><i class="fa-solid fa-right-from-bracket"></i>Log out</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        function show_user_menu(){
+          var m = document.getElementById('User-menu');
+          if (!m) return;
+          m.style.display = (m.style.display === 'none' || !m.style.display) ? 'block' : 'none';
+        }
+        document.addEventListener("click", function(e){
+          var menu = document.getElementById("User-menu");
+          var btn = e.target.closest(".login-butt");
+          if (!menu) return;
+          if (btn) return;
+          if (!e.target.closest("#User-menu")) menu.style.display = "none";
+        });
+      </script>
+    </header>
+
+    <section class="content">
+      {% block content_1 %}{% endblock %}
+    </section>
+  </main>
+
+  <!-- Drawer overlay (ของเดิมคุณ) -->
+  <div class="drawer_overlay" id="drawer_overlay" aria-hidden="true">
+    <div class="drawer_panel" role="dialog" aria-modal="true" aria-labelledby="drawer_title">
+      <div class="drawer_header">
+        <div class="drawer_title" id="drawer_title">รายละเอียด</div>
+        <button class="drawer_close" type="button" aria-label="Close" id="drawer_close_btn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="drawer_body" id="drawer_body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (โหลดครั้งเดียว ไม่ซ้ำ) -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+  <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/selectize.js/0.12.6/js/standalone/selectize.min.js" integrity="sha256-+C0A5Ilqmu4QcSPxrlGpaZxJ04VjsRjKu+G82kl5UJk=" crossorigin="anonymous"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.0.0/chartjs-plugin-datalabels.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+
+  <script>
+    // Active menu
+    try {
+      var el = document.getElementById('menu-{{page_num}}');
+      if (el) el.classList.add("active");
+    } catch(e) {}
+
+    // DataTables default
+    (function() {
+      if (window.jQuery && $.fn && $.fn.dataTable) {
+        $.extend(true, $.fn.dataTable.defaults, {
+          pageLength: 10,
+          lengthMenu: [10, 25, 50, 100],
+          dom: "<'dt_top'f>t<'dt_bottom'<'dt_info'i><'dt_pager'lp>>"
+        });
+      }
+
+      // Mobile overlay close sidebar
+      var bodyOverlay = document.getElementById("body_overlay");
+      if (bodyOverlay) {
+        bodyOverlay.addEventListener("click", function() {
+          var bar = document.getElementById("bar-btn");
+          if (bar && bar.checked) {
+            bar.checked = false;
+            checked_bars();
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- Drawer script (ของเดิมคุณ คงไว้) -->
+  <script>
+    (function() {
+      var overlay = document.getElementById("drawer_overlay");
+      var drawerBody = document.getElementById("drawer_body");
+      var drawerTitle = document.getElementById("drawer_title");
+      var closeBtn = document.getElementById("drawer_close_btn");
+
+      function isDrawerUrl(url) {
+        if (!url) return false;
+        if (url.startsWith("#") || url.startsWith("javascript:")) return false;
+        var u = new URL(url, window.location.origin);
+        var path = u.pathname.toLowerCase();
+        if (["/login", "/logout", "/dashboard"].indexOf(path) >= 0) return false;
+        return /_(add|detail|edit)(_|$)|\/(add|detail|edit)$/.test(path);
+      }
+
+      function getDrawerUrl(el) {
+        var url = el.getAttribute("data-drawer-url") || el.getAttribute("href");
+        if (url) return url;
+        var onclick = el.getAttribute("onclick") || "";
+        var match = onclick.match(/window\.open\(['"]([^'"]+)['"]\)/) ||
+          onclick.match(/location\\.href\\s*=\\s*['"]([^'"]+)['"]/);
+        return match ? match[1] : null;
+      }
+
+      function extractContent(doc) {
+        var content = doc.querySelector(".myprofile_field") ||
+          doc.querySelector(".content_detail_container") ||
+          doc.body;
+
+        var titleEl = doc.querySelector(".form_title") ||
+          doc.querySelector(".page_title") ||
+          doc.querySelector("h1");
+
+        var titleText = titleEl ? titleEl.textContent.trim() : "รายละเอียด";
+
+        var styles = Array.from(doc.querySelectorAll("style")).map(function(s) {
+          return s.innerHTML;
+        }).join("\n");
+
+        var scripts = Array.from(content.querySelectorAll("script"));
+        scripts.forEach(function(s) { s.remove(); });
+
+        return { title: titleText, html: content.innerHTML, styles: styles, scripts: scripts };
+      }
+
+      function runScripts(scripts) {
+        scripts.forEach(function(oldScript) {
+          var newScript = document.createElement("script");
+          if (oldScript.src) newScript.src = oldScript.src;
+          else newScript.text = oldScript.textContent;
+          document.body.appendChild(newScript);
+          document.body.removeChild(newScript);
+        });
+      }
+
+      function openDrawer(url) {
+        fetch(url, { credentials: "same-origin" })
+          .then(function(res) { return res.text(); })
+          .then(function(html) {
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var extracted = extractContent(doc);
+            drawerTitle.textContent = extracted.title;
+
+            drawerBody.innerHTML = "";
+            if (extracted.styles) {
+              var styleTag = document.createElement("style");
+              styleTag.type = "text/css";
+              styleTag.textContent = extracted.styles;
+              drawerBody.appendChild(styleTag);
+            }
+
+            var contentWrap = document.createElement("div");
+            contentWrap.className = "drawer_content";
+            contentWrap.innerHTML = extracted.html;
+            drawerBody.appendChild(contentWrap);
+
+            runScripts(extracted.scripts);
+
+            overlay.classList.add("open");
+            document.body.classList.add("drawer_open");
+
+            var form = drawerBody.querySelector("form");
+            if (form) {
+              form.addEventListener("submit", function(e) {
+                e.preventDefault();
+                var formData = new FormData(form);
+                fetch(form.action, {
+                  method: (form.method || "POST").toUpperCase(),
+                  body: formData,
+                  credentials: "same-origin"
+                }).then(function(res) {
+                  if (res.ok) {
+                    closeDrawer();
+                    setTimeout(function() { window.location.reload(); }, 200);
+                  } else alert("บันทึกไม่สำเร็จ");
+                }).catch(function() { alert("บันทึกไม่สำเร็จ"); });
+              });
+            }
+          });
+      }
+
+      function closeDrawer() {
+        overlay.classList.remove("open");
+        document.body.classList.remove("drawer_open");
+      }
+
+      closeBtn.addEventListener("click", closeDrawer);
+      overlay.addEventListener("click", function(e) {
+        if (e.target === overlay) closeDrawer();
+      });
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") closeDrawer();
+      });
+
+      document.addEventListener("click", function(e) {
+        var el = e.target.closest("a, button");
+        if (!el) return;
+        var url = getDrawerUrl(el);
+        if (!url) return;
+        if (el.getAttribute("data-drawer") === "true" || isDrawerUrl(url)) {
+          e.preventDefault();
+          e.stopPropagation();
+          openDrawer(url);
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>

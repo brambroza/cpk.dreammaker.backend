@@ -1,0 +1,777 @@
+{% extends 'base.html' %}
+
+{% block content_1 %}
+
+
+<div class="container_main">
+	<div class="content_detail_container" style="min-height: auto;">
+
+		<h1 class="header_container" style="display: flex; justify-content: space-between; padding-right: 20px;">ข้อมูลรถ
+			<!-- <button class="button_export" onclick="" >Export Report</button> -->
+		</h1>
+
+			<style type="text/css">
+				.button_export {
+					padding: 5px 5px;
+					border: 1px solid #00d5ff;
+					background: #00deff;
+					color: #fff;
+					border-radius: 6px;
+					cursor: pointer;
+				}
+
+				.button_export:hover {
+					background: #00c7ff;
+					transition: 0.2s;
+				}
+
+				.button_export:active {
+					background: #00deff;
+					transition: 0.2s;
+				}
+
+
+			</style>
+			<script type="text/javascript">
+				function car_report() {
+					window.open('/car_report_print?car_id={{DATA_CAR['car_id']}}&rid={{rid+1}}');
+				}
+
+			</script>
+
+		<div class="dash_content_container" >
+
+			<div class="info_container">
+				<div>
+					<h1 style=" font-size: 19px; font-weight: 500;">บริษัท</h1>
+					<h2 style=" font-weight: 500; font-size: 22px;" >{{COMPANY_NAME}}</h2>
+				</div>
+
+			</div>
+
+			<div class="info_container">
+
+				<div>
+					<h1 style=" font-size: 19px; font-weight: 500;">ประเภทรถ</h1>
+					<h2 style=" font-weight: 500; font-size: 22px;" >{{DATA_CAR['car_type']}}</h2>
+
+
+
+				</div>
+
+			</div>
+
+			<div class="info_container">
+
+				<div>
+					<h1 style=" font-size: 19px; font-weight: 500;">เลขทะเบียนรถ</h1>
+					<h2 style=" font-weight: 500; font-size: 22px;" >{{DATA_CAR['car_registration_number']}}</h2>
+
+				</div>
+
+			</div>
+
+			<div class="info_container">
+
+				<div>
+					<h1 style=" font-size: 19px; font-weight: 500;">เลขไมล์</h1>
+					<h2 style=" font-weight: 500; font-size: 22px;" >{{ALL_CAR_LOG[rid]['car_check_log_check_distance']}}</h2>
+
+				</div>
+
+			</div>
+
+		</div>
+
+
+
+		<style type="text/css">
+
+			.dash_content_container {
+				display: grid;
+				width: 100%;
+				grid-template-columns: 25% 25% 25% 25%;
+				height: auto;
+				padding:0px 25px;
+				padding-bottom: 25px;
+				justify-content: space-between;
+			}
+
+			.info_container {
+				display: flex;
+			    width: 95%;
+			    /* height: 59px; */
+			    height: 142px;
+			    box-shadow: 5px 5px 15px 1px #00000029;
+			    color: #ffffff;
+			    border-radius: 8px;
+			    /*background: #2c97a3;*/
+			    background: #061e6c;
+			    padding: 15px 25px;
+			}
+
+			@media only screen and (max-width: 1024px) {
+				.dash_content_container {
+					grid-template-columns: 32% 32% 32%;
+					grid-gap: 15px;
+				}
+
+			}
+
+			@media only screen and (max-width: 720px) {
+				.dash_content_container {
+					grid-template-columns: 48% 48% ;
+					grid-gap: 15px;
+				}
+
+			}
+
+			@media only screen and (max-width: 512px) {
+				.dash_content_container {
+					grid-template-columns: 95% ;
+					grid-gap: 15px;
+				}
+
+			}
+
+
+		</style>
+
+	</div>
+
+</div>
+
+<div class="container_main">
+	<div class="content_detail_container" >
+		<h1 class="header_container">รายการการเชคยางแต่ละเส้น
+			<div>
+				<button class="import-btn" onclick="window.location.href='/car_check_edit?cidlog={{cidlog}}&car_id={{cid}}&rid={{rid + 1}}'">แก้ไขการตรวจเชค</button>
+				<button class="import-btn" onclick="car_report()">ปริ้น Report PDF</button>
+
+			</div>
+
+			<style type="text/css">
+
+					.import-btn {
+						color: #fff;
+						width: auto;
+						border: 0px;
+						background: #2cc3ff;
+						cursor: pointer;
+						border-radius: 4px;
+						padding: 10px;
+					}
+
+					.import-btn:hover {
+						background: #50cdff;
+						transition: 0.1s;
+					}
+
+					.import-btn:active {
+						background: #2cc3ff;
+						transition: 0.1s;
+					}
+
+				.export-btn {
+						color: #fff;
+						width: 70px;
+						border: 0px;
+						background: #ff7a00;
+						cursor: pointer;
+						border-radius: 4px;
+						padding: 10px;
+					}
+
+					.export-btn:hover {
+						background: #ff902b;
+						transition: 0.1s;
+					}
+
+					.export-btn:active {
+						background: #ff7a00;
+						transition: 0.1s;
+					}
+			</style>
+		</h1>
+
+		<div class="table">
+					<div class="table-container" style="width: 100%;">
+						<div style="width: 100%;">
+							<table class="table table-bordered responsive display nowrap" width="100%" cellspacing="0" id="myTable_pamm">
+								<thead>
+						  			<tr>
+						  				<th width="1%">ตำแหน่งที่</th>
+						                <th width="1%">ตำแหน่งยาง</th>
+										<th width="3%">ยี่ห้อ</th>
+										<th width="3%">Serial</th>
+										<th width="3%">ขนาดยาง</th>
+										<th width="3%">ราคา/เส้น</th>
+										<th width="3%">แรงดันลม</th>
+										<th width="3%">ลายยาง</th>
+										<th width="3%">ดอกยางเริ่มต้น</th>
+										<th width="3%">ความลึกดอกยางคงเหลือ</th>
+									</tr>
+								</thead>
+
+
+								<tbody id="myTable_Expense">
+										{% for j in ALL_CAR_LOG[rid]['car_check_log_check_tire'] %}
+										<tr>
+											<td>{{j}}</td>
+											<td>{{ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['position']}}</td>
+											<td>{{ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['brand_name']}}</td>
+											<td>{{ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['code']}}</td>
+
+											{% if ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['gen'] not in TIRE_DICT %}
+												<td>ไม่มีข้อมูล</td>
+											{% else %}
+												<td>{{tire_size_dict[TIRE_DICT[ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['gen']]['tire_size']]}}</td>
+											{% endif %}
+											<td>{{ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['price']}}</td>
+											<td>{{ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['pressure']}}</td>
+											{% if ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['gen'] not in TIRE_DICT %}
+												<td>ไม่มีข้อมูล</td>
+											{% else %}
+												<td>{{TIRE_DICT[ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['gen']]['tire_identity']}}</td>
+											{% endif %}
+
+
+											<td>{{ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['tread']}}</td>
+											<td>{{ALL_CAR_LOG[rid]['car_check_log_check_tire'][j]['depth']}}</td>
+										</tr>
+										{% endfor %}
+
+								</tbody>
+							</table>
+
+						</div>
+					</div>
+
+					<style type="text/css">
+
+						.btn-action {
+							cursor: pointer;
+							margin-right: 5px;
+							font-size: 18px;
+						}
+
+						.btn-action .tooltiptext {
+						  visibility: hidden;
+						  background-color: black;
+						  color: #fff;
+						  text-align: center;
+						  border-radius: 6px;
+						  padding: 6px 10px;
+						  position: absolute;
+						  z-index: 3;
+						  background: #39393900;
+						  font-weight: normal;
+						  margin-left: -10px;
+					    margin-top: 12px;
+					    max-width: 120px;
+					    max-height: 100px;
+					    display: flex;
+					    white-space: normal;
+						}
+
+						.btn-action:hover .tooltiptext{
+						  visibility: visible;
+						  background: #393939;
+						  transition: 0.25s;
+						}
+						.btn-view {
+							text-decoration: none;
+							cursor: pointer;
+							padding: 15px;
+							color: #fff;
+							background: #ffbc00;
+							border-radius: 8px;
+							box-shadow: 10px 10px 5px 0px #0001;
+						}
+
+						.btn-view:hover {
+							background: #ffbc00;
+						}
+						.btn_addfile {
+						    width: 100px;
+						    height: 30px;
+						    background: #0095ff;
+						    color: #fff;
+						    display: flex;
+						    align-items: center;
+						    text-align: center;
+						    justify-content: center;
+						    cursor: pointer;
+						    font-family: 'supermarket';
+						    z-index: 2;
+						}
+
+						.active-btn {
+								color: #fff;
+								width: 80px;
+								border: 0px;
+								cursor: auto;
+								pointer-events: none;
+								border-radius: 4px;
+								padding: 10px;
+							}
+
+						.invest-btn {
+								color: #fff;
+								width: 80%;
+								border: 0px;
+								background: #1465ff;
+								cursor: pointer;
+								border-radius: 4px;
+								padding: 10px;
+							}
+
+							.invest-btn:hover {
+								background: #377cff;
+								transition: 0.1s;
+							}
+
+							.invest-btn:active {
+								background: #1465ff;
+								transition: 0.1s;
+							}
+
+						.container-show-sub tbody .td_datetime_open {
+							display: flex;
+							text-align: left;
+						}
+
+						.container-show-sub tbody .td_datetime_open span{
+							font-size: 14px;
+						}
+
+						.container-show-sub tbody .td_datetime_open .div_datetime_open{
+							margin-right: 5px;
+							margin-left: 5px;
+						}
+
+					</style>
+
+					<style type="text/css">
+
+						.active-btn {
+								color: #fff;
+								width: 80px;
+								border: 0px;
+								cursor: auto;
+								pointer-events: none;
+								border-radius: 4px;
+								padding: 10px;
+							}
+
+						.invest-btn {
+								color: #fff;
+								width: 80%;
+								border: 0px;
+								background: #1465ff;
+								cursor: pointer;
+								border-radius: 4px;
+								padding: 10px;
+							}
+
+							.invest-btn:hover {
+								background: #377cff;
+								transition: 0.1s;
+							}
+
+							.invest-btn:active {
+								background: #1465ff;
+								transition: 0.1s;
+							}
+
+						.container-show-sub tbody .td_datetime_open {
+							display: flex;
+							text-align: left;
+						}
+
+						.container-show-sub tbody .td_datetime_open span{
+							font-size: 14px;
+						}
+
+						.container-show-sub tbody .td_datetime_open .div_datetime_open{
+							margin-right: 5px;
+							margin-left: 5px;
+						}
+
+					</style>
+				</div>
+	</div>
+
+
+</div>
+
+
+<script type="text/javascript">
+	$(document).ready(function() {
+	    var myTable_pamm = $('#myTable_pamm').DataTable( {
+	    	"searching": true,
+	        "scrollY": "300px",
+	        "scrollX": true,
+	        "responsive": true,
+	        "autoWidth": false,
+	    });
+
+	});
+	"{% if 'user_id' in session %}"
+		function claim() {
+			var fd = new FormData();
+	        fd.append('claim', '{{session['user_id']}}');
+	        jQuery.ajax({
+
+	            type: 'POST',
+	            url:"/claim_ibcom",
+	            data: fd,
+	            processData: false,
+	            contentType: false,
+	            success: function(data) {
+	            	document.getElementById('user_wallet').innerHTML = '$' + data.user_wallet;
+	            	document.getElementById('EarningCommission').value = 'IB Commission : ' + data.user_earnning + ' USDT';
+	             }
+	        });
+
+		}
+	"{% endif %}"
+
+	function copy_to_clipbroad() {
+	  var copyText = document.getElementById("referal_code");
+
+	  copyText.select();
+	  copyText.setSelectionRange(0, 99999);
+
+	  navigator.clipboard.writeText(copyText.value.replace('Referal Code. : ', ''));
+
+	}
+</script>
+
+
+<style type="text/css">
+	.container_graph {
+		display: flex; justify-content: center; width: 100%;
+	}
+	.container_main {
+		display: flex; justify-content: center; width: 100%; padding: 20px; padding-bottom: 10px;
+	}
+
+	.content_detail_container {
+		width: 100%; border-radius: 10px; overflow: hidden;
+    box-shadow: 5px 5px 15px 5px #0001; padding-top: 20px;
+    background: #fff; min-height: 550px;
+	}
+
+	.header_container {
+		font-weight: normal;
+	    padding-left: 22px;
+	    padding-right: 22px;
+	    font-size: 18px;
+	    height: 50px;
+	    display: flex;
+	    position: relative;
+	    align-items: center;
+	    justify-content: space-between;
+	    top: -21px;
+	    background: #fdfdfd;
+	    color: #007eff;
+	    box-shadow: 0px 2px 12px 1px #0000000f;
+	}
+
+	.checkbox_input_container {
+		margin-top: 0px;
+		margin-left: 0px;
+		display: flex;
+		align-items: center;
+	}
+
+	.checkbox_input_container .box_check {
+		display: block;
+	}
+
+	.checkbox_input_container .box_header {
+		display: flex;
+		align-items: center;
+
+		margin-bottom: 0px;
+	}
+
+	.checkbox_input_container .box_child {
+		display: flex;
+		align-items: center;
+		margin-left: 0px;
+		margin-bottom: 0px;
+	}
+
+	.checkbox_input_container li {
+		width: 100%;
+		list-style: none;
+		display: flex;
+		align-items: center;
+	}
+
+	.checkbox_input_container .checkbox_inputs {
+		width: 25px;
+		height: 25px;
+		box-shadow: 0px 0px 0px 0px #0000;
+		margin-right: 10px;
+	}
+
+	.checkbox_input_container .checkbox_inputs:hover {
+		cursor: pointer;
+		box-shadow: 0px 0px 0px 0px #0000;
+	}
+
+	.checkbox_input_container .box_child label {
+		padding: 0px;
+		cursor: pointer;
+	}
+
+
+	.checkbox_input_container .box_header label {
+		padding: 0px;
+		cursor: pointer;
+	}
+
+	.checkbox_input_container .price_inputs {
+		width: 150px;
+		margin-left: 15px;
+	}
+
+
+	/* DATA TABLE */
+
+	.dataTables_wrapper .dataTables_paginate .paginate_button {
+			background: #59cdfc;
+			color: #fff !important;
+			border: 0px;
+			padding: 6px 12px !important;
+		}
+
+		.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+			background: #00a9f4;
+			color: #fff !important;
+			border: 0px;
+			padding: 6px 12px !important;
+			font-size: 12px !important;
+		}
+
+		/*.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+			background-color: #43c3fc !important;
+			background: #43c3fc !important;
+			border: 0 !important;
+		}
+		*/
+		.dataTables_wrapper .dataTables_paginate .paginate_button.disabled, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active  {
+			font-size: 12px !important;
+			color: #989898 !important;
+
+		}
+
+		.dataTables_wrapper .dataTables_paginate .paginate_button.disabled, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+			font-size: 12px !important;
+		}
+
+		.dataTables_wrapper .dataTables_filter input {
+			outline: none;
+		}
+
+		.dataTables_wrapper .dataTables_length select {
+			outline: none;
+		    padding: 2px !important;
+		    border: 1px solid #0093b3;
+		    border-radius: 3px;
+		    padding: 5px;
+		    background-color: #0093b3;
+		    color: #fff;
+		    padding: 4px;
+		    cursor: pointer;
+		}
+
+		.dataTables_wrapper .dataTables_info {
+			font-size: 12px !important;
+		}
+
+
+		.dataTables_wrapper .dataTables_scroll div.dataTables_scrollBody {
+			overflow-y: scroll !important;
+		}
+		.panel_container {
+			width: 100%;
+			height: auto;
+			padding: 15px 25px;
+			padding-top: 30px;
+		}
+
+		.dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate {
+			font-size: 12px !important;
+		}
+
+		.dataTables_length label {
+			font-size: 12px !important;
+		}
+
+
+
+		table.dataTable thead th, table.dataTable thead td {
+			padding: 10px 18px;
+	    		border-bottom: 0px !important;
+			}
+
+		.dataTables_scrollHeadInner {
+			width: 99.75% !important;
+		}
+
+
+
+		.dataTable {
+			width: 99.75% !important;
+		}
+
+
+		table.dataTable thead th, table.dataTable thead td {
+			max-width: 150.363px !important;
+		}
+
+
+		/*table.dataTable thead th {
+			width: 165.9px !important;
+		}*/
+
+	.container_graph {
+		display: flex; justify-content: center; width: 100%;
+	}
+	.container_main {
+		display: flex; justify-content: center; width: 100%; padding: 20px; padding-bottom: 10px;
+	}
+
+	.container-show {
+		    table-layout: fixed;
+		    padding: 0px;
+		    padding-right: 0px;
+		    padding-top: 0px;
+		    padding-bottom: 0px;
+		    width: 100%;
+		    text-align: center;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show tbody{
+			height: 10px;
+			overflow: hidden;
+		}
+
+		.container-show tbody tr{
+			background: #fff;
+			color: #393939;
+		}
+
+		.container-show thead th{
+			background: #fff;
+		}
+
+		.container-show thead th{
+			color: #393939; /* #393939*/
+		}
+
+		.container-show th, td {
+			padding: 8px;
+			border: 0.25px solid #e7e8e8;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+			font-family: 'supermarket';
+		}
+
+		.container-show thead tr:nth-child(1) th{
+			background: #00a0b9; /* #fff*/
+			border-radius: 0px 0px 0px 0px;
+			color: #fff; /* #393939 */
+			letter-spacing: 1px;
+		}
+
+		.container-show-sub {
+		    table-layout: fixed;
+		    padding-top: 0px;
+		    width: 100%;
+		    text-align: center;
+		    overflow: hidden;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show-sub tbody{
+			overflow: auto;
+		}
+
+		/*.container-show-sub tbody tr{
+			background: #f8f8f880;
+			color: #0008;
+		}
+
+		.container-show-sub tbody tr:nth-child(odd) {
+		    color: #0008;
+		    background: #f1f1f182;
+		}*/
+
+		.container-show-sub tbody tr{
+			/*background: #00d1f1;*/
+			background: #233144 !important;
+			color: #fff;
+		}
+
+		.container-show-sub tbody tr:nth-child(odd) {
+		    color: #fff;
+		    background: #f1f1f182;
+		    /*background: #ff7a7a;*/
+		}
+
+		.container-show-sub thead tr{
+
+			height: 0px;
+		}
+
+		.container-show-sub thead th{
+			background: #233144;
+			font-size: 14px;
+    		font-weight: 500 !important;
+			color: #fff;
+			font-family: 'Prompt', sans-serif;
+		}
+
+		.container-show-sub th, td {
+			padding: 5px;
+			border: 0.25px solid #fff;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+		}
+
+		.container-show-sub td a{
+			font-family: 'supermarket';
+			text-decoration: none;
+			color: #00a0b9;
+			cursor: pointer;
+		}
+
+		.container-show-sub td a:hover{
+			transition: 0.2s;
+			color: #3fe4ff;
+		}
+
+		.table-container {
+			padding: 10px;
+			padding-top: 0px;
+			display: flex;
+
+		}
+</style>
+
+
+{% endblock %}

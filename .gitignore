@@ -1,0 +1,19 @@
+# ===== secrets — ห้าม commit =====
+.env
+.env.local
+*.env
+
+# แต่คง template ไว้ให้ทีม
+!.env.example
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+.venv.broken/
+
+# ===== runtime uploads =====
+static/uploads/
+
+# ===== OS =====
+.DS_Store

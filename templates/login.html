@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Dreamthai</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Signika:wght@400;500&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='images/logo2.png') }}">
+	<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;900&display=swap" rel="stylesheet">
+	<script src="https://kit.fontawesome.com/0c91680684.js" crossorigin="anonymous"></script>
+	<link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&family=Prompt:wght@100&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<script>
+  (function () {
+    const form = document.getElementById('loginForm');
+    const overlay = document.getElementById('loginLoading');
+    const btn = document.getElementById('btnLogin');
+
+    if (!form || !overlay) return;
+
+    form.addEventListener('submit', function () {
+      // กันกดซ้ำ
+      if (btn) {
+        btn.disabled = true;
+        btn.dataset.originalText = btn.textContent || '';
+        btn.textContent = 'กำลังเข้าสู่ระบบ...';
+      }
+
+      document.body.classList.add('loading');
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+    });
+  })();
+</script>
+
+<body>
+
+	<div class="container">
+		<div class="header">
+			<div class="logo"><img src="{{ url_for('static', filename='images/logo2.png') }}" style="cursor: pointer;" onclick="location.href = '/'">
+				<!-- <span>NY Sidecode</span> -->
+			</div>
+		</div>
+		<div class="login">
+			<div class="login-bar">
+				<div class="login-form">
+					<h1>Login</h1>
+
+					<form id="loginForm" method="POST" action="/login" >
+
+						<div style="display: block; height: auto; ">
+							<div class="field_input">
+								<label>Username</label>
+								<input type="text" name="Username" id="Username" placeholder="Type your username / email">
+							</div>
+							<div class="field_input" style="position: relative;">
+								<label>Password</label>
+								<input type="password" name="Password" id="Password" placeholder="Type your password">
+								<i class="far fa-eye" id="togglePassword" style="cursor: pointer; top: 41px;left: 275px; position: absolute; color: #808080;" onclick="show_password()"></i>
+							</div>
+							<div style="display: flex; justify-content: right; position: relative; top: -12px">
+								<a href="/forgot_password" style="font-size: 13px;  color: #3fabff; text-decoration: none;">Forgot password?</a>
+
+							</div>
+
+							<script type="text/javascript">
+								function show_password() {
+								  var x = document.getElementById("Password");
+								  if (x.type === "password") {
+								    x.type = "text";
+								  } else {
+								    x.type = "password";
+								  }
+								}
+							</script>
+
+						</div>
+						<div style="display: block; height: 100%; margin-top: 70%;">
+							<div style="display: flex; justify-content: space-between; align-items: center;">
+								<div class="input-con" style="margin-top: 20px; margin-bottom: 10px;">
+									<input type="submit" value="Sign in" class="login-btn" style="border: 0px; width: 95px;">
+								</div>
+							</div>
+						</div>
+
+					</form>
+					<div class="input-con" style="margin-top: 0px; margin-bottom: 0px; display: flex; justify-content: center; ">
+						<label style="color:red; text-align: center; font-size: 12px; position: absolute;">{{Status}}</label>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<div id="loginLoading" class="login-loading" aria-hidden="true">
+  <div class="login-loading-card" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <div class="title">กำลังเข้าสู่ระบบ…</div>
+    <div class="sub">กรุณารอสักครู่</div>
+
+    <div class="progress">
+      <div class="bar"></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+
+<style type="text/css">
+	* {
+		padding: 0;
+		margin: 0;
+		box-sizing: border-box;
+		font-family: 'Signika', sans-serif;
+	}
+ /*#0040b6 ,#00daf0);*/
+	@font-face {
+	  font-family: 'supermarket';
+	  src: url('static/fonts/supermarket.ttf')  format('truetype');
+	}
+
+	
+	.login-loading{
+		position: fixed;
+		inset: 0;
+		background: rgba(15, 23, 42, 0.55);
+		backdrop-filter: blur(4px);
+		display: none;
+		align-items: center;
+		justify-content: center;
+		z-index: 9999;
+	}
+	.login-loading.show{ display: flex; }
+
+	.login-loading-card{
+		width: min(420px, 92vw);
+		background: #fff;
+		border-radius: 16px;
+		padding: 18px 18px 16px;
+		box-shadow: 0 18px 60px rgba(0,0,0,.25);
+		text-align: center;
+	}
+	.spinner{
+		width: 38px;
+		height: 38px;
+		border-radius: 50%;
+		border: 4px solid rgba(2, 6, 23, .12);
+		border-top-color: rgba(2, 6, 23, .75);
+		margin: 2px auto 10px;
+		animation: spin .9s linear infinite;
+	}
+	@keyframes spin { to { transform: rotate(360deg); } }
+
+	.title{ font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 6px; }
+	.sub{ font-size: 13px; color: #475569; margin-top: 4px; margin-bottom: 12px; }
+
+	.progress{
+		height: 8px;
+		background: rgba(2,6,23,.08);
+		border-radius: 999px;
+		overflow: hidden;
+	}
+	/* indeterminate progress bar (วิ่งไปเรื่อย ๆ) */
+	.progress .bar{
+		height: 100%;
+		width: 45%;
+		background: linear-gradient(90deg, rgba(2,132,199,.2), rgba(2,132,199,.85), rgba(2,132,199,.2));
+		border-radius: 999px;
+		animation: indet 1.05s ease-in-out infinite;
+	}
+	@keyframes indet{
+		0%   { transform: translateX(-120%); }
+		100% { transform: translateX(220%); }
+	}
+
+	/* optional: กันคลิกทั้งหน้า */
+	body.loading { overflow: hidden; }
+	
+
+
+	.field_input {
+		margin: 18px 0px;
+	}
+
+	.field_input label {
+		padding-bottom: 15px;
+		letter-spacing: 0.6px;
+		color: #4b4b4b;
+	}
+
+	#submit {
+			color: #fff;
+			background: #00a1ff;
+			border: 0px;
+			cursor: pointer;
+	}
+
+	.field_input input {
+		margin-top: 5px;
+	    display: block;
+	    width: 100%;
+	    height: 40px;
+	    outline: none;
+	    border: 0px solid #0002;
+	    border-bottom: 1px solid #0002;
+	    border-radius: 0px;
+	    padding: 0px 15px;
+	    font-size: 13px;
+
+	}
+
+	.field_input input:focus {
+		border-bottom: 1px solid #2196f3;
+		transition: 0.35s;
+		background: #fff;
+		color: #2196f3;
+		/*box-shadow: 2px 5px 10px 0px #0001;*/
+	}
+
+	html {
+	    width: 100%;
+	    height: 100%;
+	    display: table;
+	}
+
+	body {
+		background: url('static/images/9053b6_8384ca08c3cd4187b188c512882c7b85_mv3.jpg');
+	    width: 100%;
+	    display: table-cell;
+		background-size: cover;
+	}
+
+	body:before {
+	  content: '';
+	  position: absolute;
+	  top: 0;
+	  left: 0;
+	  width: 100%;
+	  height: 100%;
+	  background: linear-gradient(-15deg,#00000012 ,#0000001f);
+	  pointer-events: none;
+	  z-index: -1;
+	}
+
+	html, body {
+	    margin: 0;
+	    padding: 0;
+	    height: 100%;
+	}
+
+
+	.container {
+		display: grid;
+		grid-template-rows: 10% 90%;
+		height: 100%;
+		width: 100%;
+	}
+
+	.container .header {
+		width: 100%;
+		height: 100%;
+		background: #ffffff;
+		box-shadow: 0px 0px 15px 0px #0006;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.container .header .logo {
+		display: flex;
+		align-items: center;
+		padding: 0px 0px;
+	}
+
+	.container .header .logo img {
+		height: auto;
+		width: 140px;
+	}
+
+	.container .header .logo span {
+		font-size: 40px;
+		color: #009db6;
+		margin-left: 10px;
+	}
+	.login {
+		display:flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.login-bar {
+	    width: 360px;
+	    height: auto;
+	    background: #fff;
+	    box-shadow: 10px 10px 15px 0px #0002;
+	    border-radius: 0px;
+	    display: flex;
+	    justify-content: center;
+	    padding: 20px 30px;
+	}
+
+	.login-form {
+		display: block;
+		width: 100%;
+	}
+
+	.input-con {
+		margin: 20px 0px;
+	}
+
+	.input-con input{
+		outline: none;
+		border: 0.25px solid #0008;
+		width: 100%;
+		height: 40px;
+		padding: 5px 15px;
+		font-size: 16px;
+		border-radius: 5px;
+	}
+
+	.login-form h1{
+		font-size: 40px;
+		color: #0069a7;
+		width: 100%;
+		text-align: center;
+		font-family: 'p', serif;
+	}
+
+	.login-form img {
+		width: 100px;
+		height: auto;
+	}
+
+	.login-btn {
+		color: #fff;
+		width: 50%;
+		border: 0px;
+		background: #0069a7;
+		cursor: pointer;
+	}
+
+	.login-btn:hover {
+		background: #2da2e7;
+		transition: 0.15s;
+	}
+
+	.login-btn:active {
+		background: #0069a7;
+		transition: 0.15s;
+	}
+
+	.input-con .loging-btn {
+		outline: none;
+		border: 0px solid #0008;
+		width: 100%;
+		height: 35px;
+		padding: 5px 15px;
+		font-size: 16px;
+		border-radius: 0px;
+		text-decoration: none;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.loging-btn {
+		color: #fff;
+		width: 100%;
+		border: 0px;
+		background: #dadada;
+	}
+
+	.loging-btn:hover {
+		background: #cacaca;
+		transition: 0.15s;
+	}
+
+	.loging-btn:active {
+		background: #dadada;
+		transition: 0.15s;
+	}
+
+
+
+
+</style>

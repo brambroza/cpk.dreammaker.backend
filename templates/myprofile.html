@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+
+{% block content_1 %} 
+
+<style type="text/css">
+	.myprofile_panel {
+		width: 100%;
+		height: auto;
+		padding: 15px;
+		background: #f8f8fb;
+		display: flex;
+		justify-content: center;
+	}
+	.myprofile_field {
+		width: 100%;
+		border-radius: 8px;
+		/*border: 1px solid #0005;*/
+		padding: 15px 15px;
+		background: #fff;
+		box-shadow: 0px 10px 5px 0px #f8f8fb;
+	}
+
+	.field_input {
+		margin: 18px 0px;
+	}
+
+	.field_input label {
+		padding-bottom: 15px;
+	}
+
+	#submit {
+			color: #fff;
+			background: #00a1ff;
+			border: 0px;
+			cursor: pointer;
+	}
+
+	.field_input input {
+		margin-top: 5px;
+		display: block;
+		width: 100%;
+		height: 40px;
+		outline: none;
+		border: 1px solid #0002;
+		border-radius: 8px;
+		padding: 0px 15px;
+		font-size: 16px;
+
+	}
+
+	.field_input input:focus {
+		border: 1px solid #2196f3;
+		transition: 0.35s;
+		background: #fff;
+		color: #2196f3;
+		box-shadow: 2px 5px 10px 0px #0001;
+	}
+
+	#my_picture {
+		display: none;
+	}
+
+	.img_container {
+		width: 200px; height: 200px; border-radius: 50%; border: 1px solid #ccc; overflow: hidden; display: flex;
+    align-items: center;
+    justify-content: center;
+	}
+
+	.img_container img {
+		width: auto; height: 100%;
+	}
+
+	.img_container:hover {
+		cursor: pointer;
+	}
+
+	.img_container:hover > .img_container:before{
+		background: #0002;
+	}
+
+	@media only screen and (min-width: 1024px) {  
+		.myprofile_panel {
+			width: 100%;
+		}
+
+		.myprofile_field {
+			width: 40%;
+			border-radius: 8px;
+			/*border: 1px solid #0005;*/
+			padding: 15px 15px;
+			background: #fff;
+			box-shadow: 5px 10px 20px 0px #0001;
+		}
+
+		#submit {
+			width: 55%;
+		}
+
+	}
+
+
+</style>
+<form action="/myprofile" method="POST" enctype="multipart/form-data">
+<div class="myprofile_panel">
+	<div class="myprofile_field">
+			<div class="field_input" style="display: flex; justify-content: center;">
+				<div class="img_container" onclick="get_upimg()">
+					{% if de_m['user_pic'] != '' %}
+					<img src="{{ url_for('static', filename='images/users/' + session['user_id'] + '/' + de_m['user_pic']) }}" id="img_profile_show">
+					{% else %}
+
+					<img src="{{ url_for('static', filename='images/logo2.png') }}" id="img_profile_show">
+					{% endif %}
+				</div>
+				<input type="file" name="my_picture" id="my_picture" onchange="img_uchange()">
+			</div>
+
+			<script type="text/javascript">
+				function get_upimg() {
+					document.getElementById('my_picture').click();
+				}
+
+				function img_uchange() {
+					const [file] = document.getElementById('my_picture').files;
+					if (file) {
+					    document.getElementById('img_profile_show').src = URL.createObjectURL(file);
+					 }
+				}
+			</script>
+
+		
+			<div class="field_input">
+				<label>ชื่อ</label>
+				<input type="text" name="user_firstname" id="user_firstname" value="{{ de_m['user_firstname'] }}">
+			</div>
+
+			<div class="field_input">
+				<label>เบอร์โทรติดต่อ</label>
+				<input type="text" name="phone" id="phone" value="{{ de_m['user_phone'] }}">
+			</div>
+
+			<!--<div class="field_input">-->
+			<!--	<label style="visibility: hidden;">S</label>-->
+			<!--	<input type="submit" name="submit" id="submit" value="Save">-->
+			<!--</div>-->
+
+		
+	</div>
+</div>
+</form>
+
+
+{% endblock %}

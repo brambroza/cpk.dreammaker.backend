@@ -1,0 +1,2641 @@
+{% extends 'base.html' %}
+
+{% block content_1 %}
+
+
+<style type="text/css">
+	.myprofile_panel {
+		width: 100%;
+		height: 100%;
+		padding: 15px;
+		padding-top: 30px;
+		background: #f8f8fb;
+		display: flex;
+		justify-content: center;
+	}
+	.myprofile_field {
+		width: 100%;
+		border-radius: 8px;
+		/*border: 1px solid #0005;*/
+		padding: 15px 15px;
+		background: #fff;
+		box-shadow: 0px 10px 5px 0px #f8f8fb;
+	}
+
+	.field_input {
+		margin: 18px 0px;
+	}
+
+	.field_input label {
+		padding-bottom: 15px;
+		font-size: 14px;
+	}
+
+	#submit {
+			color: #fff;
+			background: #00a1ff;
+			border: 0px;
+			cursor: pointer;
+	}
+
+	.field_input input {
+		margin-top: 5px;
+		display: block;
+		width: 350px;
+		height: 40px;
+		outline: none;
+		border: 1px solid #0002;
+		border-radius: 8px;
+		padding: 0px 15px;
+		font-size: 12px;
+
+	}
+
+	.field_input textarea {
+
+		margin-top: 5px;
+		display: block;
+		width: 350px;
+		height: 60px;
+		outline: none;
+		border: 1px solid #0002;
+		border-radius: 8px;
+		padding: 0px 10px;
+		padding-top: 5px;
+		font-size: 16px;
+		resize: none;
+	}
+
+	.field_input input:focus {
+		border: 1px solid #2196f3;
+		transition: 0.35s;
+		background: #fff;
+		color: #2196f3;
+		box-shadow: 2px 5px 10px 0px #0001;
+	}
+
+	#my_picture {
+		display: none;
+	}
+
+	.img_container {
+		width: 250px; height: 250px;
+		border-radius: 8px; border: 1px solid #ccc;
+		overflow: hidden;
+/*		cursor: pointer;*/
+		position: relative;
+	}
+
+	.img_container img {
+		width: 100%; height: 100%;
+	}
+
+	.img_container:hover {
+
+	}
+
+	.img_container:hover > .img_container:before{
+		background: #0002;
+	}
+
+	@media only screen and (min-width: 1024px) {
+		.myprofile_panel {
+			width: 100%;
+		}
+
+		.myprofile_field {
+			width: 820px;
+			height: max-content;
+			border-radius: 8px;
+			/*border: 1px solid #0005;*/
+			padding: 40px 40px;
+			background: #fff;
+			box-shadow: 5px 10px 20px 0px #0001;
+		}
+
+		#submit {
+			width: 200px;
+		}
+
+	}
+
+
+</style>
+
+<style type="text/css">
+		.custom-select {
+
+		  position: relative;
+		  font-family: 'Prompt', sans-serif;
+		  width: 350px;
+		  position: relative;
+		  top: 5px;
+
+		}
+
+		.custom-select select {
+		  display: none;
+		  font-family: 'Prompt', sans-serif;
+
+		}
+
+		.select-selected {
+		  background-color: #fff;
+		  font-family: 'Prompt', sans-serif;
+		  border-radius: 8px;
+		  border: 1px solid #0008;
+
+		}
+
+		.select-selected:after {
+		  position: absolute;
+		  font-family: 'Prompt', sans-serif;
+		  content: "";
+		  top: 18px;
+		  right: 10px;
+		  width: 0;
+		  height: 0;
+		  border: 6px solid #0005;
+		  border-color: #0008 transparent transparent transparent;
+
+		}
+
+		.select-selected.select-arrow-active:after {
+			font-family: 'Prompt', sans-serif;
+			border-color: transparent transparent #0008 transparent;
+			top: 9px;
+		}
+
+		.select-items div,.select-selected {
+			font-family: 'Prompt', sans-serif;
+			  color: #0009;
+			  padding: 8px 16px;
+			  border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+			  border: 1px solid #0003;
+			  cursor: pointer;
+
+		}
+
+		.select-items div {
+			font-family: 'Prompt', sans-serif;
+			  color: #0009;
+			  padding: 8px 16px;
+			  border-color: transparent transparent rgba(0, 0, 0, 0) transparent;
+			  border: 0.2px solid #0001;
+			  cursor: pointer;
+
+		}
+
+		.select-items {
+			font-family: 'Prompt', sans-serif;
+			  position: absolute;
+			  border-radius: 8px;
+			  background-color: #fff;
+
+			  top: 100%;
+			  left: 0;
+			  right: 0;
+			  color: #0009;
+			  z-index: 99;
+			  box-shadow: 5px 5px 10px 0px #0001;
+			  border-radius: 8px;
+			  overflow: hidden;
+		}
+
+		.select-hide {
+			font-family: 'Prompt', sans-serif;
+			border-radius: 8px;
+		    display: none;
+		}
+
+		.select-items div:hover, .same-as-selected {
+			font-family: 'Prompt', sans-serif;
+		    background-color: rgba(0, 0, 0, 0.1);
+
+		}
+</style>
+
+
+<div class="myprofile_panel">
+	<div class="myprofile_field" style="position: relative;">
+
+			<div class="form_header">
+				<h1 class="form_title">ตรวจเช็คสภาพรถ</h1>
+			</div>
+		<form action="/car_check" method="POST" enctype="multipart/form-data">
+
+			<div class="contianer_main_input">
+
+					<div>
+
+						<h1 style="font-size: 20px;font-weight: 500;">ข้อมูลรถ</h1>
+
+
+						<style type="text/css">
+							#section .select-selected {
+								border-radius: 7px 0px 0px 7px;
+								height: 40px;
+
+							}
+						</style>
+
+						<script type="text/javascript">
+						</script>
+
+						<input class="contact_field" type="text" name="car_id" id="car_id" required value="{{DATA_CAR['car_id']}}" style="display: none;">
+
+						<div class="field_input ">
+							<label>รหัสรถ</label>
+							<input class="contact_field" type="text" name="car_number" id="car_number" required value="{{DATA_CAR['car_number']}}">
+						</div>
+
+						<div class="field_input ">
+							<label>เลขทะเบียนรถ</label>
+							<input class="contact_field" type="text" name="car_registration_number" id="car_registration_number" required value="{{DATA_CAR['car_registration_number']}}">
+						</div>
+
+						<div class="field_input">
+							<label>ยี่ห้อรถ</label>
+							<input class="contact_field" type="text" name="car_brand" id="car_brand" required value="{{BRAND}}">
+						</div>
+
+						<div class="field_input ">
+							<label>ผขร.</label>
+							<input class="contact_field" type="text" name="car_driver" id="car_driver" required value="{{DATA_CAR['car_driver']}}">
+						</div>
+
+
+						<div class="field_input">
+							<label>ประเภทรถ</label>
+							<input class="contact_field" type="text" name="car_type" id="car_type" required value="{{DATA_CAR['car_type']}}" style="pointer-events: none;">
+						</div>
+
+						<h1 style="font-size: 22px; font-weight: 500;">วันที่เช็คสภาพรถ</h1>
+
+						<div class="field_input ">
+							<label>วันที่เช็คล่าสุด</label>
+							<input class="contact_field" type="text" name="CAR_LOG_LAST_DATE" id="CAR_LOG_LAST_DATE" required value="{{CAR_LOG_LAST_DATE.split(' ')[0]}}" style="pointer-events: none; background: #c1e2ff;">
+						</div>
+
+						<div class="field_input ">
+							<label>เลขไมค์ที่เช็คล่าสุด</label>
+							<input class="contact_field" type="text" name="CAR_LOG_LAST_MILE" id="CAR_LOG_LAST_MILE" required value="{{CAR_LOG_LAST_MILE}}" style="pointer-events: none; background: #c1e2ff;">
+						</div>
+
+						<div class="field_input ">
+							<label>วันที่เช็คครั้งแรก</label>
+							<input class="contact_field" type="text" name="car_log_car_last_mile_date" id="car_log_car_last_mile_date" required value="{% if CAR_CHECK_LOG!= [] %}{{CAR_CHECK_LOG[0]['car_check_log_check_date']}}{% else %}ยังไม่มีการเชคครั้งแรก{% endif %}" style="pointer-events: none; background: #c1e2ff;">
+						</div>
+
+						<div class="field_input ">
+							<label>เลขไมค์ที่เช็คครั้งแรก</label>
+							<input class="contact_field" type="text" name="car_log_car_last_mile" id="car_log_car_last_mile" required value="{% if CAR_CHECK_LOG!= [] %}{{CAR_CHECK_LOG[0]['car_check_log_check_distance']}}{% else %}0{% endif %}" style="pointer-events: none; background: #c1e2ff;">
+						</div>
+
+					</div>
+
+					<div >
+
+						<h1 style="font-size: 20px; visibility: hidden;">S</h1>
+
+
+						<div style="display: flex;">
+							<div class="field_input">
+								<label>รูปรถ</label>
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/car/' + DATA_CAR['car_id'] + '/' + DATA_CAR['car_pic_profile1'] ) }}" id="img_profile_show" style="visibility: {% if DATA_CAR['car_pic_profile1'] == '' %}hidden{% else %}{% endif %};">
+								</div>
+								<input type="file" name="company_pic_profile" id="company_pic_profile" style="width: 90px; display:none;" onchange="img_uchange()">
+							</div>
+						</div>
+
+						<div style="display: flex;">
+							<div class="field_input">
+								<!-- <label>รูปภาพแผนที่</label> -->
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg_map()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/car/' + DATA_CAR['car_id'] + '/' + DATA_CAR['car_pic_profile2'] ) }}" id="img_map_show" style="visibility: {% if DATA_CAR['car_pic_profile2'] == '' %}hidden{% else %}{% endif %};">
+								</div>
+								<input type="file" name="company_pic_map" id="company_pic_map" style="width: 90px; display:none;" onchange="img_map_uchange()">
+							</div>
+						</div>
+
+						<div style="display: flex;">
+							<div class="field_input">
+								<!-- <label>รูปภาพแผนที่</label> -->
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg_map()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/car/' + DATA_CAR['car_id'] + '/' + DATA_CAR['car_pic_profile3'] ) }}" id="img_map_show" style="visibility: {% if DATA_CAR['car_pic_profile3'] == '' %}hidden{% else %}{% endif %};">
+								</div>
+								<input type="file" name="company_pic_map" id="company_pic_map" style="width: 90px; display:none;" onchange="img_map_uchange()">
+							</div>
+						</div>
+						<style type="text/css">
+							.img_container_menu {
+								width: 100%;
+								height: 100%;
+								visibility: hidden;
+								background: #0004;
+								position: absolute;
+								display: flex;
+								justify-content: center;
+								align-items: center;
+							}
+							.img_container_menu i {
+								font-size: 30px;
+								color: #fff;
+							}
+/*							.img_container:hover > .img_container_menu {*/
+/*								visibility: visible;*/
+/*							}*/
+
+						</style>
+
+						<script type="text/javascript">
+							function get_upimg() {
+									document.getElementById('company_pic_profile').click();
+								}
+
+								function img_uchange() {
+									const [file] = document.getElementById('company_pic_profile').files;
+									if (file) {
+										document.getElementById('img_profile_show').style.visibility = 'visible';
+									    document.getElementById('img_profile_show').src = URL.createObjectURL(file);
+									 }
+								}
+
+
+							function get_upimg_map() {
+									document.getElementById('company_pic_map').click();
+								}
+
+								function img_map_uchange() {
+									const [file] = document.getElementById('company_pic_map').files;
+									if (file) {
+										document.getElementById('img_map_show').style.visibility = 'visible';
+									    document.getElementById('img_map_show').src = URL.createObjectURL(file);
+									 }
+								}
+						</script>
+					</div>
+
+				</div>
+
+
+				<div class="contianer_main_input">
+					<div>
+						<h1 style="font-size: 20px;font-weight: 500;">ข้อมูลระยะทาง</h1>
+
+						<div class="field_input " style="position: relative;">
+							<!-- <label>ระยะทางที่ ใช้ไป</label> -->
+							<label>เลขไมค์ปัจจุบัน</label>
+							<input class="contact_field" type="number" name="distance" id="distance" required onchange="get_km()">
+							<span style="    position: absolute;
+    top: 32px;
+    left: 85%;color: #808080;">ก.ม.</span>
+						</div>
+
+					</div>
+
+
+
+				</div>
+
+				<div class="contianer_main_input_imag">
+
+					<div style="margin-left: 0px; width: 100%;">
+
+						<h1 style="font-size: 20px;font-weight: 500;">รูปการตรวจเชค</h1>
+
+						<div class="contianer_main_input_img">
+							<div class="field_input">
+
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg1()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/Product_sample_icon_picture.png') }}" id="img_profile_show1" style="visibility: hidden;">
+								</div>
+								<input type="file" name="test_pric1" id="test_pric1" required style="width: 90px; display:none;" onchange="img_uchange1()">
+							</div>
+							<div class="field_input">
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg2()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/Product_sample_icon_picture.png') }}" id="img_profile_show2" style="visibility: hidden;">
+								</div>
+								<input type="file" name="test_pric2" id="test_pric2" required style="width: 90px; display:none;" onchange="img_uchange2()">
+							</div>
+							<div class="field_input">
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg3()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/Product_sample_icon_picture.png') }}" id="img_profile_show3" style="visibility: hidden;">
+								</div>
+								<input type="file" name="test_pric3" id="test_pric3" required style="width: 90px; display:none;" onchange="img_uchange3()">
+							</div>
+
+						</div>
+
+
+						<script type="text/javascript">
+							function get_upimg1() {
+								document.getElementById('test_pric1').click();
+							}
+
+							function img_uchange1() {
+								const [file] = document.getElementById('test_pric1').files;
+								if (file) {
+									document.getElementById('img_profile_show1').style.visibility = 'visible';
+								    document.getElementById('img_profile_show1').src = URL.createObjectURL(file);
+								 }
+							}
+
+							function get_upimg2() {
+								document.getElementById('test_pric2').click();
+							}
+
+							function img_uchange2() {
+								const [file] = document.getElementById('test_pric2').files;
+								if (file) {
+									document.getElementById('img_profile_show2').style.visibility = 'visible';
+								    document.getElementById('img_profile_show2').src = URL.createObjectURL(file);
+								 }
+							}
+
+							function get_upimg3() {
+								document.getElementById('test_pric3').click();
+							}
+
+							function img_uchange3() {
+								const [file] = document.getElementById('test_pric3').files;
+								if (file) {
+									document.getElementById('img_profile_show3').style.visibility = 'visible';
+								    document.getElementById('img_profile_show3').src = URL.createObjectURL(file);
+								 }
+							}
+
+
+						</script>
+					</div>
+
+					<style type="text/css">
+							.img_container_menu {
+								width: 100%;
+								height: 100%;
+								visibility: hidden;
+								background: #0004;
+								position: absolute;
+								display: flex;
+								justify-content: center;
+								align-items: center;
+
+							}
+							.img_container_menu i {
+								font-size: 30px;
+								color: #fff;
+							}
+							.img_container:hover > .img_container_menu {
+								visibility: visible;
+							}
+
+						</style>
+
+				</div>
+
+				<style type="text/css">
+					.tire_element {
+						background: #000; width: 80px; height: 150px; border-radius: 15px; cursor: pointer; margin-right: 2px; margin-left: 2px;
+						display: grid;
+					    justify-content: center;
+					    align-items: center;
+					    font-size: 10px;
+					    padding: 14px 5px;
+					    color: #fff;
+					}
+					.tire_element span {
+						text-align: center;
+					}
+					.shaft_type_1 {
+						display: flex; align-items: center; margin-bottom: 5px;
+					}
+
+					.shaft_type_1 .shaft {
+						width: 200px; height: 15px; margin: 0px 5px; background: #0008;
+					}
+
+					.shaft_type_2 {
+						display: flex; align-items: center; margin-bottom: 5px;
+					}
+
+					.shaft_type_2 .shaft {
+						width: 40px; height: 15px; margin: 0px 5px; background: #0008;
+					}
+
+					.link {
+						display: flex; align-items: center; justify-content: center;
+					}
+
+					.link .shaft{
+						width: 15px; height: 140px; margin: 0px 0px; background: #0008;
+					}
+				</style>
+
+				<div class="contianer_main_input">
+
+					{% if DATA_CAR['car_type'] == '2 เพลา 4 ล้อ' %}
+					<div style="width: 380px;">
+						<h1 style="font-size: 20px;font-weight: 500;">ตำแหน่งล้อ</h1>
+						<div>
+
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ซ้าย', '110', '1'])" id="1">
+									<span id="km1">4000km</span>
+									<span id="h1">166.7h</span>
+									<span id="posiion1">1</span>
+									<span id="pa1">920KPa</span>
+									<span id="celcieus1">52 องศา</span>
+									<span id="percent1">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ขวา', '150', '2'])" id="2">
+									<span id="km2">4000km</span>
+									<span id="h2">166.7h</span>
+									<span id="posiion2">1</span>
+									<span id="pa2">920KPa</span>
+									<span id="celcieus2">52 องศา</span>
+									<span id="percent2">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้าย', '110', '3'])" id="3"><span id="km1">4000km</span>
+									<span id="h3">166.7h</span>
+									<span id="posiion3">1</span>
+									<span id="pa3">920KPa</span>
+									<span id="celcieus3">52 องศา</span>
+									<span id="percent3">67%</span></div>
+								<div style="" class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวา', '150', '4'])" id="4"><span id="km1">4000km</span>
+									<span id="h4">166.7h</span>
+									<span id="posiion4">1</span>
+									<span id="pa4">920KPa</span>
+									<span id="celcieus4">52 องศา</span>
+									<span id="percent4">67%</span></div>
+
+							</div>
+
+						</div>
+					</div>
+					{% elif DATA_CAR['car_type'] == '2 เพลา 6 ล้อ' %}
+
+					<div style="width: 380px;">
+						<h1 style="font-size: 20px;font-weight: 500;">ตำแหน่งล้อ</h1>
+						<div>
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ซ้าย', '110', '1'])" id="1"><span id="km1">4000km</span>
+									<span id="h1">166.7h</span>
+									<span id="posiion1">1</span>
+									<span id="pa1">920KPa</span>
+									<span id="celcieus1">52 องศา</span>
+									<span id="percent1">67%</span></div>
+								<div style="" class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ขวา', '150', '2'])" id="2">
+									<span id="km2">4000km</span>
+									<span id="h2">166.7h</span>
+									<span id="posiion2">1</span>
+									<span id="pa2">920KPa</span>
+									<span id="celcieus2">52 องศา</span>
+									<span id="percent2">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้ายนอก', '130', '3'])" id="3">
+									<span id="km3">4000km</span>
+									<span id="h3">166.7h</span>
+									<span id="posiion3">1</span>
+									<span id="pa3">920KPa</span>
+									<span id="celcieus3">52 องศา</span>
+									<span id="percent3">67%</span></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้ายใน', '130', '4'])" id="4">
+									<span id="km4">4000km</span>
+									<span id="h4">166.7h</span>
+									<span id="posiion4">1</span>
+									<span id="pa4">920KPa</span>
+									<span id="celcieus4">52 องศา</span>
+									<span id="percent4">67%</span></div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวาใน', '140', '5'])" id="5">
+									<span id="km5">4000km</span>
+									<span id="h5">166.7h</span>
+									<span id="posiion5">1</span>
+									<span id="pa5">920KPa</span>
+									<span id="celcieus5">52 องศา</span>
+									<span id="percent5">67%</span></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวานอก', '140', '6'])" id="6">
+									<span id="km6">4000km</span>
+									<span id="h6">166.7h</span>
+									<span id="posiion6">1</span>
+									<span id="pa6">920KPa</span>
+									<span id="celcieus6">52 องศา</span>
+									<span id="percent6">67%</span></div>
+
+							</div>
+
+						</div>
+					</div>
+
+					{% elif DATA_CAR['car_type'] == '3 เพลา 10 ล้อ' %}
+
+					<div style="width: 380px;">
+						<h1 style="font-size: 20px;font-weight: 500;">ตำแหน่งล้อ</h1>
+						<div>
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ซ้าย', '110', '1'])" id="1">
+									<span id="km1">4000km</span>
+									<span id="h1">166.7h</span>
+									<span id="posiion1">1</span>
+									<span id="pa1">920KPa</span>
+									<span id="celcieus1">52 องศา</span>
+									<span id="percent1">67%</span>
+								</div>
+								<div style="" class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ขวา', '150', '2'])" id="2">
+									<span id="km2">4000km</span>
+									<span id="h2">166.7h</span>
+									<span id="posiion2">1</span>
+									<span id="pa2">920KPa</span>
+									<span id="celcieus2">52 องศา</span>
+									<span id="percent2">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้ายนอก', '130', '3'])" id="3">
+									<span id="km3">4000km</span>
+									<span id="h3">166.7h</span>
+									<span id="posiion3">1</span>
+									<span id="pa3">920KPa</span>
+									<span id="celcieus3">52 องศา</span>
+									<span id="percent3">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้ายใน', '130', '4'])" id="4">
+									<span id="km4">4000km</span>
+									<span id="h4">166.7h</span>
+									<span id="posiion4">1</span>
+									<span id="pa4">920KPa</span>
+									<span id="celcieus4">52 องศา</span>
+									<span id="percent4">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวาใน', '140', '5'])" id="5">
+									<span id="km5">4000km</span>
+									<span id="h5">166.7h</span>
+									<span id="posiion5">1</span>
+									<span id="pa5">920KPa</span>
+									<span id="celcieus5">52 องศา</span>
+									<span id="percent5">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวานอก', '140', '6'])" id="6">
+									<span id="km6">4000km</span>
+									<span id="h6">166.7h</span>
+									<span id="posiion6">1</span>
+									<span id="pa6">920KPa</span>
+									<span id="celcieus6">52 องศา</span>
+									<span id="percent6">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายนอก', '130', '7'])" id="7">
+									<span id="km7">4000km</span>
+									<span id="h7">166.7h</span>
+									<span id="posiion7">1</span>
+									<span id="pa7">920KPa</span>
+									<span id="celcieus7">52 องศา</span>
+									<span id="percent7">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายใน', '130', '8'])" id="8">
+									<span id="km8">4000km</span>
+									<span id="h8">166.7h</span>
+									<span id="posiion8">1</span>
+									<span id="pa8">920KPa</span>
+									<span id="celcieus8">52 องศา</span>
+									<span id="percent8">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวาใน', '140', '9'])" id="9">
+									<span id="km9">4000km</span>
+									<span id="h9">166.7h</span>
+									<span id="posiion9">1</span>
+									<span id="pa9">920KPa</span>
+									<span id="celcieus9">52 องศา</span>
+									<span id="percent9">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวานอก', '140', '10'])" id="10">
+									<span id="km10">4000km</span>
+									<span id="h10">166.7h</span>
+									<span id="posiion10">1</span>
+									<span id="pa10">920KPa</span>
+									<span id="celcieus10">52 องศา</span>
+									<span id="percent10">67%</span>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+					{% elif DATA_CAR['car_type'] == '4 เพลา 12 ล้อ' %}
+
+					<div style="width: 380px;">
+						<h1 style="font-size: 20px;font-weight: 500;">ตำแหน่งล้อ</h1>
+						<div>
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ซ้าย', '110', '1'])" id="1">
+									<span id="km1">4000km</span>
+									<span id="h1">166.7h</span>
+									<span id="posiion1">1</span>
+									<span id="pa1">920KPa</span>
+									<span id="celcieus1">52 องศา</span>
+									<span id="percent1">67%</span>
+								</div>
+								<div style="" class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ขวา', '150', '2'])" id="2">
+									<span id="km2">4000km</span>
+									<span id="h2">166.7h</span>
+									<span id="posiion2">1</span>
+									<span id="pa2">920KPa</span>
+									<span id="celcieus2">52 องศา</span>
+									<span id="percent2">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้าย', '130', '3'])" id="3">
+									<span id="km3">4000km</span>
+									<span id="h3">166.7h</span>
+									<span id="posiion3">1</span>
+									<span id="pa3">920KPa</span>
+									<span id="celcieus3">52 องศา</span>
+									<span id="percent3">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวา', '140', '4'])" id="4">
+									<span id="km4">4000km</span>
+									<span id="h4">166.7h</span>
+									<span id="posiion4">1</span>
+									<span id="pa4">920KPa</span>
+									<span id="celcieus4">52 องศา</span>
+									<span id="percent4">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายนอก', '130', '5'])" id="5">
+									<span id="km5">4000km</span>
+									<span id="h5">166.7h</span>
+									<span id="posiion5">1</span>
+									<span id="pa5">920KPa</span>
+									<span id="celcieus5">52 องศา</span>
+									<span id="percent5">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายใน', '130', '6'])" id="6">
+									<span id="km6">4000km</span>
+									<span id="h6">166.7h</span>
+									<span id="posiion6">1</span>
+									<span id="pa6">920KPa</span>
+									<span id="celcieus6">52 องศา</span>
+									<span id="percent6">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวาใน', '140', '7'])" id="7">
+									<span id="km7">4000km</span>
+									<span id="h7">166.7h</span>
+									<span id="posiion7">1</span>
+									<span id="pa7">920KPa</span>
+									<span id="celcieus7">52 องศา</span>
+									<span id="percent7">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวานอก', '140', '8'])" id="8">
+									<span id="km8">4000km</span>
+									<span id="h8">166.7h</span>
+									<span id="posiion8">1</span>
+									<span id="pa8">920KPa</span>
+									<span id="celcieus8">52 องศา</span>
+									<span id="percent8">67%</span>
+								</div>
+
+							</div>
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายนอก', '130', '9'])" id="9">
+									<span id="km9">4000km</span>
+									<span id="h9">166.7h</span>
+									<span id="posiion9">1</span>
+									<span id="pa9">920KPa</span>
+									<span id="celcieus9">52 องศา</span>
+									<span id="percent9">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายใน', '130', '10'])" id="10">
+									<span id="km10">4000km</span>
+									<span id="h10">166.7h</span>
+									<span id="posiion10">1</span>
+									<span id="pa10">920KPa</span>
+									<span id="celcieus10">52 องศา</span>
+									<span id="percent10">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวาใน', '140', '11'])" id="11">
+									<span id="km11">4000km</span>
+									<span id="h11">166.7h</span>
+									<span id="posiion11">1</span>
+									<span id="pa11">920KPa</span>
+									<span id="celcieus11">52 องศา</span>
+									<span id="percent11">67%</span>
+
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวานอก', '140', '12'])" id="12">
+									<span id="km12">4000km</span>
+									<span id="h12">166.7h</span>
+									<span id="posiion12">1</span>
+									<span id="pa12">920KPa</span>
+									<span id="celcieus12">52 องศา</span>
+									<span id="percent12">67%</span>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+					{% elif DATA_CAR['car_type'] == '5 เพลา 18 ล้อ' %}
+
+					<div style="width: 380px;">
+						<h1 style="font-size: 20px;font-weight: 500;">ตำแหน่งล้อ</h1>
+						<div>
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ซ้าย', '110', '1'])" id="1">
+									<span id="km1">4000km</span>
+									<span id="h1">166.7h</span>
+									<span id="posiion1">1</span>
+									<span id="pa1">920KPa</span>
+									<span id="celcieus1">52 องศา</span>
+									<span id="percent1">67%</span>
+								</div>
+								<div style="" class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ขวา', '150', '2'])" id="2">
+									<span id="km2">4000km</span>
+									<span id="h2">166.7h</span>
+									<span id="posiion2">1</span>
+									<span id="pa2">920KPa</span>
+									<span id="celcieus2">52 องศา</span>
+									<span id="percent2">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้าย', '130', '3'])" id="3">
+									<span id="km3">4000km</span>
+									<span id="h3">166.7h</span>
+									<span id="posiion3">1</span>
+									<span id="pa3">920KPa</span>
+									<span id="celcieus3">52 องศา</span>
+									<span id="percent3">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวา', '140', '4'])" id="4">
+									<span id="km4">4000km</span>
+									<span id="h4">166.7h</span>
+									<span id="posiion4">1</span>
+									<span id="pa4">920KPa</span>
+									<span id="celcieus4">52 องศา</span>
+									<span id="percent4">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายนอก', '130', '5'])" id="5">
+									<span id="km5">4000km</span>
+									<span id="h5">166.7h</span>
+									<span id="posiion5">1</span>
+									<span id="pa5">920KPa</span>
+									<span id="celcieus5">52 องศา</span>
+									<span id="percent5">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายใน', '130', '6'])" id="6">
+									<span id="km6">4000km</span>
+									<span id="h6">166.7h</span>
+									<span id="posiion6">1</span>
+									<span id="pa6">920KPa</span>
+									<span id="celcieus6">52 องศา</span>
+									<span id="percent6">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายนอก', '130', '7'])" id="7">
+									<span id="km7">4000km</span>
+									<span id="h7">166.7h</span>
+									<span id="posiion7">1</span>
+									<span id="pa7">920KPa</span>
+									<span id="celcieus7">52 องศา</span>
+									<span id="percent7">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายใน', '130', '8'])" id="8">
+									<span id="km8">4000km</span>
+									<span id="h8">166.7h</span>
+									<span id="posiion8">1</span>
+									<span id="pa8">920KPa</span>
+									<span id="celcieus8">52 องศา</span>
+									<span id="percent8">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวาใน', '140', '9'])" id="9">
+									<span id="km9">4000km</span>
+									<span id="h9">166.7h</span>
+									<span id="posiion9">1</span>
+									<span id="pa9">920KPa</span>
+									<span id="celcieus9">52 องศา</span>
+									<span id="percent9">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวานอก', '140', '10'])" id="10">
+									<span id="km10">4000km</span>
+									<span id="h10">166.7h</span>
+									<span id="posiion10">1</span>
+									<span id="pa10">920KPa</span>
+									<span id="celcieus10">52 องศา</span>
+									<span id="percent10">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายนอก', '130', '11'])" id="11">
+									<span id="km11">4000km</span>
+									<span id="h11">166.7h</span>
+									<span id="posiion11">1</span>
+									<span id="pa11">920KPa</span>
+									<span id="celcieus11">52 องศา</span>
+									<span id="percent11">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายใน', '130', '12'])" id="12">
+									<span id="km12">4000km</span>
+									<span id="h12">166.7h</span>
+									<span id="posiion12">1</span>
+									<span id="pa12">920KPa</span>
+									<span id="celcieus12">52 องศา</span>
+									<span id="percent12">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวาใน', '140', '13'])" id="13">
+									<span id="km13">4000km</span>
+									<span id="h13">166.7h</span>
+									<span id="posiion13">1</span>
+									<span id="pa13">920KPa</span>
+									<span id="celcieus13">52 องศา</span>
+									<span id="percent13">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวานอก', '140', '14'])" id="14">
+									<span id="km14">4000km</span>
+									<span id="h14">166.7h</span>
+									<span id="posiion14">1</span>
+									<span id="pa14">920KPa</span>
+									<span id="celcieus14">52 องศา</span>
+									<span id="percent14">67%</span>
+								</div>
+
+							</div>
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ซ้ายนอก', '130', '15'])" id="15">
+									<span id="km15">4000km</span>
+									<span id="h15">166.7h</span>
+									<span id="posiion15">1</span>
+									<span id="pa15">920KPa</span>
+									<span id="celcieus15">52 องศา</span>
+									<span id="percent15">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ซ้ายใน', '130', '16'])" id="16">
+									<span id="km16">4000km</span>
+									<span id="h16">166.7h</span>
+									<span id="posiion16">1</span>
+									<span id="pa16">920KPa</span>
+									<span id="celcieus16">52 องศา</span>
+									<span id="percent16">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ขวาใน', '140', '17'])" id="17">
+									<span id="km17">4000km</span>
+									<span id="h17">166.7h</span>
+									<span id="posiion17">1</span>
+									<span id="pa17">920KPa</span>
+									<span id="celcieus17">52 องศา</span>
+									<span id="percent17">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ขวานอก', '140', '18'])" id="18">
+									<span id="km18">4000km</span>
+									<span id="h18">166.7h</span>
+									<span id="posiion18">1</span>
+									<span id="pa18">920KPa</span>
+									<span id="celcieus18">52 องศา</span>
+									<span id="percent18">67%</span>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+					{% elif DATA_CAR['car_type'] == '6 เพลา 20 ล้อ' %}
+
+					<div style="width: 380px;">
+						<h1 style="font-size: 20px;font-weight: 500;">ตำแหน่งล้อ</h1>
+						<div>
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ซ้าย', '110', '1'])" id="1">
+									<span id="km1">4000km</span>
+									<span id="h1">166.7h</span>
+									<span id="posiion1">1</span>
+									<span id="pa1">920KPa</span>
+									<span id="celcieus1">52 องศา</span>
+									<span id="percent1">67%</span>
+								</div>
+								<div style="" class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ขวา', '150', '2'])" id="2">
+									<span id="km2">4000km</span>
+									<span id="h2">166.7h</span>
+									<span id="posiion2">1</span>
+									<span id="pa2">920KPa</span>
+									<span id="celcieus2">52 องศา</span>
+									<span id="percent2">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้าย', '130', '3'])" id="3">
+									<span id="km3">4000km</span>
+									<span id="h3">166.7h</span>
+									<span id="posiion3">1</span>
+									<span id="pa3">920KPa</span>
+									<span id="celcieus3">52 องศา</span>
+									<span id="percent3">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวา', '140', '4'])" id="4">
+									<span id="km4">4000km</span>
+									<span id="h4">166.7h</span>
+									<span id="posiion4">1</span>
+									<span id="pa4">920KPa</span>
+									<span id="celcieus4">52 องศา</span>
+									<span id="percent4">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายนอก', '130', '5'])" id="5">
+									<span id="km5">4000km</span>
+									<span id="h5">166.7h</span>
+									<span id="posiion5">1</span>
+									<span id="pa5">920KPa</span>
+									<span id="celcieus5">52 องศา</span>
+									<span id="percent5">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายใน', '130', '6'])" id="6">
+									<span id="km6">4000km</span>
+									<span id="h6">166.7h</span>
+									<span id="posiion6">1</span>
+									<span id="pa6">920KPa</span>
+									<span id="celcieus6">52 องศา</span>
+									<span id="percent6">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวาใน', '140', '7'])" id="7">
+									<span id="km7">4000km</span>
+									<span id="h7">166.7h</span>
+									<span id="posiion7">1</span>
+									<span id="pa7">920KPa</span>
+									<span id="celcieus7">52 องศา</span>
+									<span id="percent7">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวานอก', '140', '8'])" id="8">
+									<span id="km8">4000km</span>
+									<span id="h8">166.7h</span>
+									<span id="posiion8">1</span>
+									<span id="pa8">920KPa</span>
+									<span id="celcieus8">52 องศา</span>
+									<span id="percent8">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายนอก', '130', '9'])" id="9">
+									<span id="km9">4000km</span>
+									<span id="h9">166.7h</span>
+									<span id="posiion9">1</span>
+									<span id="pa9">920KPa</span>
+									<span id="celcieus9">52 องศา</span>
+									<span id="percent9">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายใน', '130', '10'])" id="10">
+									<span id="km10">4000km</span>
+									<span id="h10">166.7h</span>
+									<span id="posiion10">1</span>
+									<span id="pa10">920KPa</span>
+									<span id="celcieus10">52 องศา</span>
+									<span id="percent10">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวาใน', '140', '11'])" id="11">
+									<span id="km11">4000km</span>
+									<span id="h11">166.7h</span>
+									<span id="posiion11">1</span>
+									<span id="pa11">920KPa</span>
+									<span id="celcieus11">52 องศา</span>
+									<span id="percent11">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวานอก', '140', '12'])" id="12">
+									<span id="km12">4000km</span>
+									<span id="h12">166.7h</span>
+									<span id="posiion12">1</span>
+									<span id="pa12">920KPa</span>
+									<span id="celcieus12">52 องศา</span>
+									<span id="percent12">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ซ้ายนอก', '130', '13'])" id="13">
+									<span id="km13">4000km</span>
+									<span id="h13">166.7h</span>
+									<span id="posiion13">1</span>
+									<span id="pa13">920KPa</span>
+									<span id="celcieus13">52 องศา</span>
+									<span id="percent13">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ซ้ายใน', '130', '14'])" id="14">
+									<span id="km14">4000km</span>
+									<span id="h14">166.7h</span>
+									<span id="posiion14">1</span>
+									<span id="pa14">920KPa</span>
+									<span id="celcieus14">52 องศา</span>
+									<span id="percent14">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ขวาใน', '140', '15'])" id="15">
+									<span id="km15">4000km</span>
+									<span id="h15">166.7h</span>
+									<span id="posiion15">1</span>
+									<span id="pa15">920KPa</span>
+									<span id="celcieus15">52 องศา</span>
+									<span id="percent15">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ขวานอก', '140', '16'])" id="16">
+									<span id="km16">4000km</span>
+									<span id="h16">166.7h</span>
+									<span id="posiion16">1</span>
+									<span id="pa16">920KPa</span>
+									<span id="celcieus16">52 องศา</span>
+									<span id="percent16">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ซ้ายนอก', '130', '17'])" id="17">
+									<span id="km17">4000km</span>
+									<span id="h17">166.7h</span>
+									<span id="posiion17">1</span>
+									<span id="pa17">920KPa</span>
+									<span id="celcieus17">52 องศา</span>
+									<span id="percent17">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ซ้ายใน', '130', '18'])" id="18">
+									<span id="km18">4000km</span>
+									<span id="h18">166.7h</span>
+									<span id="posiion18">1</span>
+									<span id="pa18">920KPa</span>
+									<span id="celcieus18">52 องศา</span>
+									<span id="percent18">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ขวาใน', '140', '19'])" id="19">
+									<span id="km19">4000km</span>
+									<span id="h19">166.7h</span>
+									<span id="posiion19">1</span>
+									<span id="pa19">920KPa</span>
+									<span id="celcieus19">52 องศา</span>
+									<span id="percent19">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ขวานอก', '140', '20'])" id="20">
+									<span id="km20">4000km</span>
+									<span id="h20">166.7h</span>
+									<span id="posiion20">1</span>
+									<span id="pa20">920KPa</span>
+									<span id="celcieus20">52 องศา</span>
+									<span id="percent20">67%</span>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+					{% elif DATA_CAR['car_type'] == '6 เพลา 22 ล้อ' %}
+
+					<div style="width: 380px;">
+						<h1 style="font-size: 20px;font-weight: 500;">ตำแหน่งล้อ</h1>
+						<div>
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ซ้าย', '110', '1'])" id="1">
+									<span id="km1">4000km</span>
+									<span id="h1">166.7h</span>
+									<span id="posiion1">1</span>
+									<span id="pa1">920KPa</span>
+									<span id="celcieus1">52 องศา</span>
+									<span id="percent1">67%</span>
+								</div>
+								<div style="" class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ขวา', '150', '2'])" id="2">
+									<span id="km2">4000km</span>
+									<span id="h2">166.7h</span>
+									<span id="posiion2">1</span>
+									<span id="pa2">920KPa</span>
+									<span id="celcieus2">52 องศา</span>
+									<span id="percent2">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้ายนอก', '130', '3'])" id="3">
+									<span id="km3">4000km</span>
+									<span id="h3">166.7h</span>
+									<span id="posiion3">1</span>
+									<span id="pa3">920KPa</span>
+									<span id="celcieus3">52 องศา</span>
+									<span id="percent3">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้ายใน', '130', '4'])" id="4">
+									<span id="km4">4000km</span>
+									<span id="h4">166.7h</span>
+									<span id="posiion4">1</span>
+									<span id="pa4">920KPa</span>
+									<span id="celcieus4">52 องศา</span>
+									<span id="percent4">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวาใน', '140', '5'])" id="5">
+									<span id="km5">4000km</span>
+									<span id="h5">166.7h</span>
+									<span id="posiion5">1</span>
+									<span id="pa5">920KPa</span>
+									<span id="celcieus5">52 องศา</span>
+									<span id="percent5">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวานอก', '140', '6'])" id="6">
+									<span id="km6">4000km</span>
+									<span id="h6">166.7h</span>
+									<span id="posiion6">1</span>
+									<span id="pa6">920KPa</span>
+									<span id="celcieus6">52 องศา</span>
+									<span id="percent6">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายนอก', '130', '7'])" id="7">
+									<span id="km7">4000km</span>
+									<span id="h7">166.7h</span>
+									<span id="posiion7">1</span>
+									<span id="pa7">920KPa</span>
+									<span id="celcieus7">52 องศา</span>
+									<span id="percent7">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายใน', '130', '8'])" id="8">
+									<span id="km8">4000km</span>
+									<span id="h8">166.7h</span>
+									<span id="posiion8">1</span>
+									<span id="pa8">920KPa</span>
+									<span id="celcieus8">52 องศา</span>
+									<span id="percent8">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวาใน', '140', '9'])" id="9">
+									<span id="km9">4000km</span>
+									<span id="h9">166.7h</span>
+									<span id="posiion9">1</span>
+									<span id="pa9">920KPa</span>
+									<span id="celcieus9">52 องศา</span>
+									<span id="percent9">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวานอก', '140', '10'])" id="10">
+									<span id="km10">4000km</span>
+									<span id="h10">166.7h</span>
+									<span id="posiion10">1</span>
+									<span id="pa10">920KPa</span>
+									<span id="celcieus10">52 องศา</span>
+									<span id="percent10">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายนอก', '130', '11'])" id="11">
+									<span id="km11">4000km</span>
+									<span id="h11">166.7h</span>
+									<span id="posiion11">1</span>
+									<span id="pa11">920KPa</span>
+									<span id="celcieus11">52 องศา</span>
+									<span id="percent11">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายใน', '130', '12'])" id="12">
+									<span id="km12">4000km</span>
+									<span id="h12">166.7h</span>
+									<span id="posiion12">1</span>
+									<span id="pa12">920KPa</span>
+									<span id="celcieus12">52 องศา</span>
+									<span id="percent12">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวาใน', '140', '13'])" id="13">
+									<span id="km13">4000km</span>
+									<span id="h13">166.7h</span>
+									<span id="posiion13">1</span>
+									<span id="pa13">920KPa</span>
+									<span id="celcieus13">52 องศา</span>
+									<span id="percent13">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวานอก', '140', '14'])" id="14">
+									<span id="km14">4000km</span>
+									<span id="h14">166.7h</span>
+									<span id="posiion14">1</span>
+									<span id="pa14">920KPa</span>
+									<span id="celcieus14">52 องศา</span>
+									<span id="percent14">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ซ้ายนอก', '130', '15'])" id="15">
+									<span id="km15">4000km</span>
+									<span id="h15">166.7h</span>
+									<span id="posiion15">1</span>
+									<span id="pa15">920KPa</span>
+									<span id="celcieus15">52 องศา</span>
+									<span id="percent15">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ซ้ายใน', '130', '16'])" id="16">
+									<span id="km16">4000km</span>
+									<span id="h16">166.7h</span>
+									<span id="posiion16">1</span>
+									<span id="pa16">920KPa</span>
+									<span id="celcieus16">52 องศา</span>
+									<span id="percent16">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ขวาใน', '140', '17'])" id="17">
+									<span id="km17">4000km</span>
+									<span id="h17">166.7h</span>
+									<span id="posiion17">1</span>
+									<span id="pa17">920KPa</span>
+									<span id="celcieus17">52 องศา</span>
+									<span id="percent17">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ขวานอก', '140', '18'])" id="18">
+									<span id="km18">4000km</span>
+									<span id="h18">166.7h</span>
+									<span id="posiion18">1</span>
+									<span id="pa18">920KPa</span>
+									<span id="celcieus18">52 องศา</span>
+									<span id="percent18">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ซ้ายนอก', '130', '19'])" id="19">
+									<span id="km19">4000km</span>
+									<span id="h19">166.7h</span>
+									<span id="posiion19">1</span>
+									<span id="pa19">920KPa</span>
+									<span id="celcieus19">52 องศา</span>
+									<span id="percent19">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ซ้ายใน', '130', '20'])" id="20">
+									<span id="km20">4000km</span>
+									<span id="h20">166.7h</span>
+									<span id="posiion20">1</span>
+									<span id="pa20">920KPa</span>
+									<span id="celcieus20">52 องศา</span>
+									<span id="percent20">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ขวาใน', '140', '21'])" id="21">
+									<span id="km21">4000km</span>
+									<span id="h21">166.7h</span>
+									<span id="posiion21">1</span>
+									<span id="pa21">920KPa</span>
+									<span id="celcieus21">52 องศา</span>
+									<span id="percent21">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ขวานอก', '140', '22'])" id="22">
+									<span id="km22">4000km</span>
+									<span id="h22">166.7h</span>
+									<span id="posiion22">1</span>
+									<span id="pa22">920KPa</span>
+									<span id="celcieus22">52 องศา</span>
+									<span id="percent22">67%</span>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+					{% elif DATA_CAR['car_type'] == '7 เพลา 24 ล้อ' %}
+
+					<div style="width: 380px;">
+						<h1 style="font-size: 20px;font-weight: 500;">ตำแหน่งล้อ</h1>
+						<div>
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ซ้าย', '110', '1'])" id="1">
+									<span id="km1">4000km</span>
+									<span id="h1">166.7h</span>
+									<span id="posiion1">1</span>
+									<span id="pa1">920KPa</span>
+									<span id="celcieus1">52 องศา</span>
+									<span id="percent1">67%</span>
+								</div>
+								<div style="" class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 1 ขวา', '150', '2'])" id="2">
+									<span id="km2">4000km</span>
+									<span id="h2">166.7h</span>
+									<span id="posiion2">1</span>
+									<span id="pa2">920KPa</span>
+									<span id="celcieus2">52 องศา</span>
+									<span id="percent2">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_1">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ซ้าย', '130', '3'])" id="3">
+									<span id="km3">4000km</span>
+									<span id="h3">166.7h</span>
+									<span id="posiion3">1</span>
+									<span id="pa3">920KPa</span>
+									<span id="celcieus3">52 องศา</span>
+									<span id="percent3">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 2 ขวา', '140', '4'])" id="4">
+									<span id="km4">4000km</span>
+									<span id="h4">166.7h</span>
+									<span id="posiion4">1</span>
+									<span id="pa4">920KPa</span>
+									<span id="celcieus4">52 องศา</span>
+									<span id="percent4">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายนอก', '130', '5'])" id="5">
+									<span id="km5">4000km</span>
+									<span id="h5">166.7h</span>
+									<span id="posiion5">1</span>
+									<span id="pa5">920KPa</span>
+									<span id="celcieus5">52 องศา</span>
+									<span id="percent5">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ซ้ายใน', '130', '6'])" id="6">
+									<span id="km6">4000km</span>
+									<span id="h6">166.7h</span>
+									<span id="posiion6">1</span>
+									<span id="pa6">920KPa</span>
+									<span id="celcieus6">52 องศา</span>
+									<span id="percent6">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวาใน', '140', '7'])" id="7">
+									<span id="km7">4000km</span>
+									<span id="h7">166.7h</span>
+									<span id="posiion7">1</span>
+									<span id="pa7">920KPa</span>
+									<span id="celcieus7">52 องศา</span>
+									<span id="percent7">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 3 ขวานอก', '140', '8'])" id="8">
+									<span id="km8">4000km</span>
+									<span id="h8">166.7h</span>
+									<span id="posiion8">1</span>
+									<span id="pa8">920KPa</span>
+									<span id="celcieus8">52 องศา</span>
+									<span id="percent8">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายนอก', '130', '9'])" id="9">
+									<span id="km9">4000km</span>
+									<span id="h9">166.7h</span>
+									<span id="posiion9">1</span>
+									<span id="pa9">920KPa</span>
+									<span id="celcieus9">52 องศา</span>
+									<span id="percent9">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ซ้ายใน', '130', '10'])" id="10">
+									<span id="km10">4000km</span>
+									<span id="h10">166.7h</span>
+									<span id="posiion10">1</span>
+									<span id="pa10">920KPa</span>
+									<span id="celcieus10">52 องศา</span>
+									<span id="percent10">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวาใน', '140', '11'])" id="11">
+									<span id="km11">4000km</span>
+									<span id="h11">166.7h</span>
+									<span id="posiion11">1</span>
+									<span id="pa11">920KPa</span>
+									<span id="celcieus11">52 องศา</span>
+									<span id="percent11">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 4 ขวานอก', '140', '12'])" id="12">
+									<span id="km12">4000km</span>
+									<span id="h12">166.7h</span>
+									<span id="posiion12">1</span>
+									<span id="pa12">920KPa</span>
+									<span id="celcieus12">52 องศา</span>
+									<span id="percent12">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ซ้ายนอก', '130', '13'])" id="13">
+									<span id="km13">4000km</span>
+									<span id="h13">166.7h</span>
+									<span id="posiion13">1</span>
+									<span id="pa13">920KPa</span>
+									<span id="celcieus13">52 องศา</span>
+									<span id="percent13">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ซ้ายใน', '130', '14'])" id="14">
+									<span id="km14">4000km</span>
+									<span id="h14">166.7h</span>
+									<span id="posiion14">1</span>
+									<span id="pa14">920KPa</span>
+									<span id="celcieus14">52 องศา</span>
+									<span id="percent14">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ขวาใน', '140', '15'])" id="15">
+									<span id="km15">4000km</span>
+									<span id="h15">166.7h</span>
+									<span id="posiion15">1</span>
+									<span id="pa15">920KPa</span>
+									<span id="celcieus15">52 องศา</span>
+									<span id="percent15">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 5 ขวานอก', '140', '16'])" id="16">
+									<span id="km16">4000km</span>
+									<span id="h16">166.7h</span>
+									<span id="posiion16">1</span>
+									<span id="pa16">920KPa</span>
+									<span id="celcieus16">52 องศา</span>
+									<span id="percent16">67%</span>
+								</div>
+
+							</div>
+
+							<div class="link">
+								<div class="shaft"></div>
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ซ้ายนอก', '130', '17'])" id="17">
+									<span id="km17">4000km</span>
+									<span id="h17">166.7h</span>
+									<span id="posiion17">1</span>
+									<span id="pa17">920KPa</span>
+									<span id="celcieus17">52 องศา</span>
+									<span id="percent17">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ซ้ายใน', '130', '18'])" id="18">
+									<span id="km18">4000km</span>
+									<span id="h18">166.7h</span>
+									<span id="posiion18">1</span>
+									<span id="pa18">920KPa</span>
+									<span id="celcieus18">52 องศา</span>
+									<span id="percent18">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ขวาใน', '140', '19'])" id="19">
+									<span id="km19">4000km</span>
+									<span id="h19">166.7h</span>
+									<span id="posiion19">1</span>
+									<span id="pa19">920KPa</span>
+									<span id="celcieus19">52 องศา</span>
+									<span id="percent19">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 6 ขวานอก', '140', '20'])" id="20">
+									<span id="km20">4000km</span>
+									<span id="h20">166.7h</span>
+									<span id="posiion20">1</span>
+									<span id="pa20">920KPa</span>
+									<span id="celcieus20">52 องศา</span>
+									<span id="percent20">67%</span>
+								</div>
+
+							</div>
+
+							<div class="shaft_type_2">
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 7 ซ้ายนอก', '130', '21'])" id="21">
+									<span id="km21">4000km</span>
+									<span id="h21">166.7h</span>
+									<span id="posiion21">1</span>
+									<span id="pa21">920KPa</span>
+									<span id="celcieus21">52 องศา</span>
+									<span id="percent21">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 7 ซ้ายใน', '130', '22'])" id="22">
+									<span id="km22">4000km</span>
+									<span id="h22">166.7h</span>
+									<span id="posiion22">1</span>
+									<span id="pa22">920KPa</span>
+									<span id="celcieus22">52 องศา</span>
+									<span id="percent22">67%</span>
+								</div>
+								<div class="shaft"></div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 7 ขวาใน', '140', '23'])" id="23">
+									<span id="km23">4000km</span>
+									<span id="h23">166.7h</span>
+									<span id="posiion23">1</span>
+									<span id="pa23">920KPa</span>
+									<span id="celcieus23">52 องศา</span>
+									<span id="percent23">67%</span>
+								</div>
+								<div class="tire_element" onclick="get_tire(['ตำแหน่งที่ 7 ขวานอก', '140', '24'])" id="24">
+									<span id="km24">4000km</span>
+									<span id="h24">166.7h</span>
+									<span id="posiion24">1</span>
+									<span id="pa24">920KPa</span>
+									<span id="celcieus24">52 องศา</span>
+									<span id="percent24">67%</span>
+								</div>
+
+							</div>
+
+						</div>
+					</div>
+
+					{% endif %}
+
+				</div>
+
+
+				<script type="text/javascript">
+					function get_tire(a) {
+
+						var pcheck_list = document.getElementsByClassName('pcheck');
+						for (var i=1; i <= pcheck_list.length; i++) {
+							document.getElementById('panel_check' + i).style.display = 'none';
+						}
+
+						document.getElementById('panel_check' + a[2]).style.display = 'grid';
+						document.getElementById('label_panel_check' + a[2]).innerHTML = 'ยางเส้นที่ ' + a[2] ;
+
+						document.getElementById('position' + a[2]).value = a[0];
+
+						// document.getElementById('tire_brand').value = a[1];
+
+						var list_tire = document.getElementsByClassName('tire_element');
+
+						for (var i=0; i<list_tire.length; i++) {
+							list_tire[i].style.background = '#000';
+						}
+
+						document.getElementById(a[2]).style.background = '#00cfd5';
+
+
+						// alert(a[2]);
+					}
+
+					function get_pa(a) {
+						document.getElementById('pa' + a).innerHTML = document.getElementById('tire_p' + a).value + "Psi";
+
+					}
+
+					function get_percent(a) {
+						document.getElementById('percent' + a).innerHTML =  ((parseFloat(document.getElementById('tire_deep' + a).value) * 100) / parseFloat(document.getElementById('tire_d' + a).value)).toFixed(2) + "%";
+
+					}
+
+					function get_celcieus(a) {
+						document.getElementById('celcieus' + a).innerHTML = document.getElementById('temperature' + a).value + "องศา";
+					}
+
+					function get_km() {
+
+						// document.getElementById('km' + a).innerHTML = (parseFloat(document.getElementById('distance').value) - parseFloat(document.getElementById('CAR_LOG_LAST_DATE').value)).toFixed(2);
+						if ((parseFloat(document.getElementById('distance').value) - parseFloat(document.getElementById('car_log_car_last_mile').value)) < 0) {
+			            	alert("เลขไมค์ไม่ควรติดลบ");
+			            	document.getElementById('distance').value = '';
+			            } else {
+
+							// Get all span elements
+				            const allSpans = document.querySelectorAll('span');
+
+
+
+				            // Loop through all span elements
+				            for (const span of allSpans) {
+				                // Check if the span's innerHTML contains "km"
+				                if (span.id.includes('km')) {
+				                    // Set the new innerHTML value (replace 'New Value' with your desired value)
+				                    span.innerHTML = (parseFloat(document.getElementById('distance').value) - parseFloat(document.getElementById('car_log_car_last_mile').value)).toFixed(2) + "Km";
+				                    // span.innerHTML = 'HH';
+				                }
+				            }
+			            }
+					}
+
+					function get_deep(argument) {
+				 		var fd = new FormData();
+				        fd.append('idt', argument.value);
+				        jQuery.ajax({
+
+				            type: 'POST',
+				            url:"/get_deep_tire",
+				            data: fd,
+				            processData: false,
+				            contentType: false,
+				            success: function(data) {
+				            	document.getElementById('tire_d' + argument.id.replaceAll('tire_gen', '')).value = data.deep;
+				             }
+				        });
+				 	}
+
+
+				</script>
+
+				{% for i in range(DATA_CAR['car_type'].split('เพลา')[1].replace('ล้อ', '').replace(' ', '')|int) %}
+
+				<script type="text/javascript">
+					document.getElementById('posiion{{loop.index}}').innerHTML = '{{loop.index}}';
+					document.getElementById('percent{{loop.index}}').innerHTML = 'ยังไม่ตรวจวัด';
+					document.getElementById('celcieus{{loop.index}}').innerHTML = 'ยังไม่ตรวจวัด';
+					document.getElementById('celcieus{{loop.index}}').style.display = 'none';
+					document.getElementById('pa{{loop.index}}').innerHTML = 'ยังไม่ตรวจวัด';
+					document.getElementById('h{{loop.index}}').remove();
+					document.getElementById('km{{loop.index}}').innerHTML = 'ยังไม่ตรวจวัด';
+				</script>
+
+				<div style="display: none;" id="panel_check{{loop.index}}" class="contianer_main_input pcheck">
+					<div>
+						<h1 style="font-size: 20px;font-weight: 500;" id="label_panel_check{{loop.index}}"></h1>
+
+
+
+						<div class="field_input">
+							<label>ยี่ห้อ - ขนาดยาง - ลายยาง</label>
+							<div style="display:flex;">
+								<select id="tire_gen{{loop.index}}" name="tire_gen{{loop.index}}" placeholder="กรุณาเลือก..." required onchange="get_deep(this)">
+								    <option value="">กรุณาเลือก...</option>
+								    {% for i in TIRE_list %}
+										<option value="{{i['tire_id']}}">{{BRAND_TIRE_dict[i['tire_brand']]}} - {{i['tire_size']}} - {{i['tire_identity']}}</option>
+									{% endfor %}
+								 </select>
+						    </div>
+							 <script type="text/javascript">
+							 	$(document).ready(function () {
+									      var tire_gen{{loop.index}} = $('#tire_gen{{loop.index}}').selectize({
+									          sortField: 'text'
+									      });
+								  });
+
+
+							 </script>
+						</div>
+
+						<div class="field_input " >
+							<label>ราคา</label>
+							<input class="contact_field" type="text" name="tire_price{{loop.index}}" id="tire_price{{loop.index}}" value="" oninput="validateInput(this)">
+						</div>
+
+						<div class="field_input " style="display: none;">
+							<label>ลายยาง</label>
+							<input class="contact_field" type="text" name="tire_size{{loop.index}}" id="tire_size{{loop.index}}" value="">
+						</div>
+
+						<div class="field_input " >
+							<label>เลขยาง</label>
+							<input class="contact_field" type="text" name="tire_number{{loop.index}}" id="tire_number{{loop.index}}" value="">
+						</div>
+
+						<div class="field_input " style="display: none;">
+							<label>อุณหภูมิ</label>
+							<input class="contact_field" type="text" name="temperature{{loop.index}}" id="temperature{{loop.index}}" value="" onchange="get_celcieus('{{loop.index}}')" oninput="validateInput(this)">
+						</div>
+
+					</div>
+
+					<div >
+
+						<h1 style="font-size: 20px; visibility: hidden;">S</h1>
+
+							<div class="field_input ">
+								<label>ความลึกดอกยางใหม่</label>
+								<input class="contact_field" type="text" name="tire_d{{loop.index}}" id="tire_d{{loop.index}}" value="" onchange="get_percent('{{loop.index}}')" readonly>
+							</div>
+
+							<div class="field_input ">
+								<label>ความลึกดอกยาง ณ วันที่เชค</label>
+								<input class="contact_field" type="text" name="tire_deep{{loop.index}}" id="tire_deep{{loop.index}}" value="" onchange="get_percent('{{loop.index}}')" oninput="validateInput(this)">
+							</div>
+
+							<div class="field_input ">
+								<label>แรงดันลม</label>
+								<input class="contact_field" type="text" name="tire_p{{loop.index}}" id="tire_p{{loop.index}}" value="" onchange="get_pa('{{loop.index}}')" oninput="validateInput(this)">
+							</div>
+
+							<div class="field_input ">
+								<label>ตำแหน่งล้อ</label>
+								<input class="contact_field" type="text" name="position{{loop.index}}" id="position{{loop.index}}" value="">
+							</div>
+
+
+					</div>
+
+				</div>
+			{% endfor %}
+
+
+
+
+		<div class="field_input">
+			<label style="visibility: hidden;">S</label>
+			<!-- <input type="text" name="customer_address" id="customer_address" style="display: none;"> -->
+			<input type="submit" name="submit" id="submit_inp" value="Save" style="display: none;">
+			<input type="button" id="submit" class="btn_primary" name="" value="Save" onclick="save()">
+		</div>
+
+		<script type="text/javascript">
+			function save() {
+                var isValid = true; // กำหนดสถานะการตรวจสอบเบื้องต้น
+                var errorMessage = "";
+
+                // Loop เพื่อตรวจสอบค่าของ tire_price, tire_number, tire_deep และ tire_p
+                for (var i = 0; i < {{DATA_CAR['car_type'].split('เพลา')[1].replace('ล้อ', '').replace(' ', '')|int}}; i++) {
+                    var tirePrice = document.getElementById('tire_price' + (i + 1));
+                    var tireNumber = document.getElementById('tire_number' + (i + 1));
+                    var tireDeep = document.getElementById('tire_deep' + (i + 1)); // ความลึกดอกยาง ณ วันที่เชค
+                    var tirePressure = document.getElementById('tire_p' + (i + 1)); // แรงดันลม
+                    var temperature = document.getElementById('temperature' + (i + 1)); // อุณหภูมิ (สามารถว่างได้)
+                    var tireSize = document.getElementById('tire_size' + (i + 1)); // ลายยาง (สามารถว่างได้)
+
+                    // ตรวจสอบว่า element ที่เราจะตรวจสอบมีการซ่อนอยู่หรือไม่ (display: none)
+                    if (tirePrice.style.display !== "none" && !tirePrice.value) {
+                        isValid = false;
+                        errorMessage += "กรุณากรอกราคา (ล้อที่ " + (i + 1) + ") \n";
+                    }
+
+                    if (tireNumber.style.display !== "none" && !tireNumber.value) {
+                        isValid = false;
+                        errorMessage += "กรุณากรอกเลขยาง (ล้อที่ " + (i + 1) + ") \n";
+                    }
+
+                    if (tireDeep.style.display !== "none" && !tireDeep.value) {
+                        isValid = false;
+                        errorMessage += "กรุณากรอกความลึกดอกยาง ณ วันที่เชค (ล้อที่ " + (i + 1) + ") \n";
+                    }
+
+                    if (tirePressure.style.display !== "none" && !tirePressure.value) {
+                        isValid = false;
+                        errorMessage += "กรุณากรอกแรงดันลม (ล้อที่ " + (i + 1) + ") \n";
+                    }
+
+                    // temperature และ tire_size ไม่ต้องตรวจสอบว่ามีค่าหรือไม่
+                }
+
+                // หากมีข้อมูลที่ไม่ถูกต้อง แสดงข้อความเตือน
+                if (!isValid) {
+                    alert(errorMessage);
+                    return false; // หยุดการ submit หากมีข้อผิดพลาด
+                }
+
+                // ถ้าผ่านการตรวจสอบทั้งหมด
+                document.getElementById('submit_inp').click();
+                document.getElementById('loading_page').style.display = 'flex';
+                setTimeout(function() {
+                    document.getElementById('loading_page').style.display = 'none';
+                }, 30000);
+            }
+
+            function validateInput(inputElement) {
+                // Remove non-numeric characters except for '-' and '.'
+                inputElement.value = inputElement.value.replace(/[^0-9.-]/g, '');
+
+                // Remove extra '-' and '.' occurrences
+                inputElement.value = inputElement.value.replace(/(\..*)\./g, '$1');
+                inputElement.value = inputElement.value.replace(/^-.*-/g, '$1');
+            }
+		</script>
+
+		</form>
+	</div>
+</div>
+
+<div class="add_product_new_panel" id="add_product_new_panel" style="display:; top: 0px; right: 0px; width: 100vw;  height: 100vh; display: none; position: fixed; z-index: 100; background: #0008; justify-content: center; align-items: center;">
+	<div style="width: 40%; height: 95%; background: #fff; box-shadow: 10px 10px 15px 0px #0002; border-radius: 8px; padding: 40px 50px; overflow: auto;" class="panel_sub">
+		<div>
+			<div style="display: flex;">
+				<div style="width: 100%;">
+					<h1>เพิ่มของประเภทกิจการ</h1>
+
+				<div class="field_input">
+						<div style="display: flex;">
+							<div style="width: 100%;">
+								<label>ชื่อของประเภทกิจการ</label>
+								<input type="text" name="Type_name" id="Type_name" style="width: 100%;">
+						  	</div>
+
+					    </div>
+				</div>
+
+	<script type="text/javascript">
+		function add_product_new_panel_cancel() {
+        	document.getElementById('add_product_new_panel').style.display = 'none';
+        }
+        function confirm_add_new_product() {
+
+        	var fd = new FormData();
+            fd.append('type_name', document.getElementById('Type_name').value);
+            jQuery.ajax({
+                type: 'POST',
+                url:"/_company_type_add",
+                data: fd,
+                processData: false,
+                contentType: false,
+                success: function(data) {
+                	// document.getElementById('customer_id').value = data.Contact_ID;
+                	v = document.getElementById('customer_category');
+		        	v.selectize.addOption({value: data.ID, text: data.name });
+					v.selectize.addItem(data.ID);
+					document.getElementById('add_product_new_panel').style.display = 'none';
+        		}
+            });
+
+        }
+
+		function show_input_another() {
+			if (document.getElementById('header_อื่นๆ').checked){
+				document.getElementById('another_input').style.display = '';
+			} else {
+				document.getElementById('another_input').style.display = 'none';
+			}
+		}
+
+		function Contact_new() {
+		if (document.getElementById('add_product_new_panel').style.display == 'none') {
+			document.getElementById('add_product_new_panel').style.display = 'flex';
+
+		} else {
+			document.getElementById('add_product_new_panel').style.display = 'none';
+		}
+	}
+	</script>
+	</div>
+			</div>
+			<div style="display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;">
+				<button style="border-radius: 5px;
+    width: 120px;
+    height: 40px;
+    background: #1ebdfd;
+    cursor: pointer;
+    border: 0px;
+    color: #fff;
+    font-size: 14px;" onclick="confirm_add_new_product()">Save</button>
+				<button style="border-radius: 5px;
+    width: 120px;
+    height: 40px;
+    background: #a8a8a8;
+    cursor: pointer;
+    border: 0px;
+    color: #fff;
+    margin-left: 15px;" onclick="add_product_new_panel_cancel()">Cancel</button>
+			</div>
+
+
+		</div>
+
+	</div>
+</div>
+
+<style type="text/css">
+	.selectize-control {
+		margin-top: 5px !important;
+
+
+	}
+
+	.selectize-control.single {
+		width: 100% !important;
+	}
+
+	.selectize-control.single .selectize-input, .selectize-control.single .selectize-input input {
+	    display: flex !important;
+	    /* justify-content: center; */
+	    align-items: center !important;
+		padding: 0px !important;
+		padding-left: 15px !important;
+		border-radius: 8px !important;
+		height: 40px !important;
+	}
+
+	.selectize-control.single .selectize-input input {
+		padding-left: 0px !important;
+	}
+
+	.selectize-control.single .selectize-input-active, .selectize-control.single .selectize-input-active input {
+	    display: flex !important;
+	    /* justify-content: center; */
+	    align-items: center !important;
+		padding: 0px !important;
+		height: 15px !important;
+		padding-left: 15px !important;
+		border-radius: 8px !important;
+	}
+			.checkdiesease {
+				background: #0005;
+				width: 80px;
+				height: 30px;
+				border-radius: 25px;
+
+			}
+
+			.btn-view {
+				text-decoration: none;
+				cursor: pointer;
+				padding: 15px;
+				color: #fff;
+				background: #ffbc00;
+				border-radius: 8px;
+				box-shadow: 10px 10px 5px 0px #0001;
+			}
+
+			.btn-view:hover {
+				background: #ffbc00;
+			}
+
+			.member-panel {
+				padding: 15px;
+
+			}
+
+			.tree-view-panel {
+				padding: 25px;
+				height: 80vh;
+   				overflow: hidden;
+   				/*border-bottom: 1px solid #ccc;*/
+			}
+
+			.example .tf-nc {
+			  /* css here */
+
+			}
+
+			.tf-custom .tf-nc:before,
+			.tf-custom .tf-nc:after {
+			  /* css here */
+			}
+
+			.tf-custom li li:before {
+			  /* css here */
+			}
+
+
+			.tf-tree .tf-nc, .tf-tree .tf-node-content {
+			    border: 0.0625em solid #000;
+			    display: inline-block;
+			    padding: 2.5em 3em;
+			    position: relative;
+			}
+
+			.tf-tree * {
+			    box-sizing: border-box;
+			    margin: 0;
+			    padding: 0;
+			}
+
+			.tf-tree {
+			    font-size: 7px;
+			    overflow: auto;
+			    display: flex;
+			    justify-content: center;
+			    align-items: center;
+			}
+
+			.tf-tree li {
+			    align-items: center;
+			    display: flex;
+			    flex-direction: column;
+			    flex-wrap: wrap;
+			    padding: 0 1em;
+			    position: relative;
+			}
+
+			.tf-tree .tf-nc, .tf-tree .tf-node-content {
+			    border: 0.0625em solid #000;
+			    display: inline-block;
+			    padding: 0.5em 1em;
+			    position: relative;
+			}
+
+			.tf-tree ul {
+			    display: inline-flex;
+			}
+
+			.tf-tree li li:last-child:before {
+			    left: auto;
+			    max-width: calc(50% + 0.0625em);
+			    right: calc(50% - 0.03125em);
+			}
+
+			.tf-tree li li:before {
+			    border-top: 0.0625em solid #000;
+			    content: "";
+			    display: block;
+			    height: 0.0625em;
+			    left: -0.03125em;
+			    position: absolute;
+			    top: -1.03125em;
+			    width: 100%;
+			}
+
+			.tf-tree .tf-nc:after, .tf-tree .tf-node-content:after {
+			    top: calc(100% + 0.03125em);
+			}
+
+			.tf-tree .tf-nc:after, .tf-tree .tf-nc:before, .tf-tree .tf-node-content:after, .tf-tree .tf-node-content:before {
+			    border-left: 0.0625em solid #000;
+			    content: "";
+			    display: block;
+			    height: 1em;
+			    left: calc(50% - 0.03125em);
+			    position: absolute;
+			    width: 0.0625em;
+			}
+
+	@media only screen and (min-width: 1024px) {
+		.tf-tree {
+			    font-size: 16px;
+			    overflow: auto;
+			}
+
+
+	}
+
+	.container-show {
+		    table-layout: fixed;
+		    padding: 0px;
+		    padding-right: 0px;
+		    padding-top: 0px;
+		    padding-bottom: 0px;
+		    width: 100%;
+		    text-align: center;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show tbody{
+			height: 10px;
+			overflow: hidden;
+		}
+
+		.container-show tbody tr{
+			background: #fff;
+			color: #393939;
+		}
+
+		.container-show thead th{
+			background: #fff;
+		}
+
+		.container-show thead th{
+			color: #393939; /* #393939*/
+		}
+
+		.container-show th, td {
+			padding: 8px;
+			border: 0.25px solid #e7e8e8;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+			font-family: 'supermarket';
+		}
+
+		.container-show thead tr:nth-child(1) th{
+			background: #00a0b9; /* #fff*/
+			border-radius: 0px 0px 0px 0px;
+			color: #fff; /* #393939 */
+			letter-spacing: 1px;
+		}
+
+		.container-show-sub {
+		    table-layout: fixed;
+		    padding-top: 0px;
+		    width: 100%;
+		    text-align: center;
+		    overflow: hidden;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show-sub tbody{
+			overflow: auto;
+		}
+
+		.container-show-sub tbody tr{
+			/*background: #00d1f1;*/
+			background: #f8f8f880;
+			color: #0008;
+		}
+
+		.container-show-sub tbody tr:nth-child(odd) {
+		    color: #0008;
+		    background: #f1f1f182;
+		    /*background: #ff7a7a;*/
+		}
+
+		.container-show-sub thead tr{
+
+			height: 0px;
+		}
+
+		.container-show-sub thead th{
+			color: #fff;
+		}
+
+		.container-show-sub th, td {
+			padding: 5px;
+			border: 0.25px solid #fff;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+		}
+
+		.container-show-sub td a{
+			font-family: 'supermarket';
+			text-decoration: none;
+			color: #00a0b9;
+			cursor: pointer;
+		}
+
+		.container-show-sub td a:hover{
+			transition: 0.2s;
+			color: #3fe4ff;
+		}
+
+		.table-container {
+			padding: 10px;
+			display: flex;
+
+		}
+
+		@media only screen and (max-width: 1024px) {
+			.container-show {
+			    table-layout: fixed;
+			    padding: 0px;
+			    padding-right: 0px;
+			    padding-top: 0px;
+			    padding-bottom: 0px;
+			    width: 100%;
+			    text-align: center;
+			    border-collapse: separate;
+			    text-indent: initial;
+			    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+			}
+
+			.container-show tbody{
+				height: 10px;
+				overflow: hidden;
+			}
+
+			.container-show tbody tr{
+				background: #fff;
+				color: #393939;
+			}
+
+			.container-show thead th{
+				background: #fff;
+			}
+
+			.container-show thead th{
+				color: #393939; /* #393939*/
+			}
+
+			.container-show th, td {
+				padding: 8px;
+				border: 0.25px solid #e7e8e8;
+				border-collapse: collapse;
+				border-radius: 0px;
+				font-size: 14px;
+				text-decoration: none;
+				font-family: 'supermarket';
+			}
+
+			.container-show thead tr:nth-child(1) th{
+				background: #00a0b9; /* #fff*/
+				border-radius: 0px 0px 0px 0px;
+				color: #fff; /* #393939 */
+				letter-spacing: 1px;
+			}
+
+			.container-show-sub {
+			    table-layout: fixed;
+			    padding-top: 0px;
+			    width: 100%;
+			    text-align: center;
+			    overflow: hidden;
+			    border-collapse: separate;
+			    text-indent: initial;
+			    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+			}
+
+			.container-show-sub tbody{
+				overflow: auto;
+			}
+
+			.container-show-sub tbody tr{
+				/*background: #00d1f1;*/
+				background: #f8f8f880;
+				color: #0008;
+			}
+
+			.container-show-sub tbody tr:nth-child(odd) {
+			    color: #0008;
+			    background: #f1f1f182;
+			    /*background: #ff7a7a;*/
+			}
+
+			.container-show-sub thead tr{
+				height: 0px;
+			}
+
+			.container-show-sub thead th{
+				color: #fff;
+			}
+
+			.container-show-sub th, td {
+				padding: 5px;
+				border: 0.25px solid #fff;
+				border-collapse: collapse;
+				border-radius: 0px;
+				font-size: 13px;
+				text-decoration: none;
+			}
+
+
+			.container-show-sub td a{
+				font-family: 'supermarket';
+				text-decoration: none;
+				color: #00a0b9;
+				cursor: pointer;
+			}
+
+			.container-show-sub td a:hover{
+				transition: 0.2s;
+				color: #3fe4ff;
+			}
+
+			.table-container {
+				padding: 0px;
+				display: flex;
+			}
+
+			.container-btn-bar {
+				padding: 9px;
+				justify-content: flex-end;
+				align-items: center;
+			}
+		}
+
+		.container-btn-bar {
+			padding: 10px;
+			height: 50px;
+			display: flex;
+			width: 100%;
+		}
+
+		.create_order_btn span {
+			margin-left: 8px;
+		}
+
+		.create_order_btn {
+			text-align: center;
+			display: flex;
+			justify-content: center;
+			font-size: 15px;
+			width: 185px;
+			padding: 15px 10px;
+			height: 35px;
+			background: #16cff9;
+			border-radius: 8px;
+			text-decoration: none;
+			align-items: center;
+			color: #fff;
+		}
+
+		.create_order_btn:hover {
+			background: #42dcff;
+			transition: 0.2s;
+		}
+
+		.create_order_btn:active {
+			background: #16cff9;
+			transition: 0.2s;
+		}
+
+		</style>
+
+<style type="text/css">
+	:root {
+		--brand-900: #061e6c;
+		--brand-700: #0b2e8c;
+		--brand-500: #1f6bff;
+		--brand-200: #cfe2ff;
+		--brand-100: #eef5ff;
+		--text-900: #0f1f3d;
+		--text-600: #5b6b8a;
+	}
+
+	.myprofile_panel {
+		padding: 24px;
+		background: #f6f9ff;
+	}
+
+	.myprofile_field {
+		border-radius: 16px;
+		border: 1px solid #dbe8ff;
+		box-shadow: 0px 18px 40px rgba(16, 36, 74, 0.12);
+		background: #ffffff;
+	}
+
+	.form_header {
+		margin: -15px -15px 24px -15px;
+		padding: 18px 24px;
+		background: linear-gradient(135deg, #0b2e8c 0%, #1f6bff 100%);
+		border-radius: 16px 16px 0 0;
+		color: #ffffff;
+	}
+
+	.form_title {
+		margin: 0;
+		font-size: 20px;
+		font-weight: 700;
+		letter-spacing: 0.2px;
+	}
+
+	.field_input label {
+		color: var(--text-600);
+		font-weight: 600;
+	}
+
+	.field_input input,
+	.field_input textarea {
+		width: 100%;
+		height: 42px;
+		border-radius: 10px;
+		border: 1px solid #d5e3ff;
+		box-shadow: none;
+		background: #ffffff;
+		color: var(--text-900);
+		font-size: 14px;
+	}
+
+	.field_input textarea {
+		height: 84px;
+	}
+
+	.field_input input:focus,
+	.field_input textarea:focus {
+		border-color: var(--brand-500);
+		box-shadow: 0px 0px 0px 3px rgba(31, 107, 255, 0.15);
+		color: var(--text-900);
+	}
+
+	.btn_primary,
+	#submit {
+		background: linear-gradient(135deg, #1f6bff 0%, #4b9aff 100%);
+		color: #ffffff;
+		border: 0;
+		border-radius: 10px;
+		padding: 10px 18px;
+		font-weight: 600;
+		box-shadow: 0px 12px 22px rgba(31, 107, 255, 0.25);
+	}
+
+	.btn_primary:hover,
+	#submit:hover {
+		background: linear-gradient(135deg, #3b7cff 0%, #5bb1ff 100%);
+	}
+</style>
+
+{% endblock %}

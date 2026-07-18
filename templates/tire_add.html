@@ -1,0 +1,1079 @@
+{% extends 'base.html' %}
+
+{% block content_1 %}
+
+
+<style type="text/css">
+	.myprofile_panel {
+		width: 100%;
+		height: 100%;
+		padding: 15px;
+		padding-top: 30px;
+		background: #f8f8fb;
+		display: flex;
+		justify-content: center;
+	}
+	.myprofile_field {
+		width: 100%;
+		border-radius: 8px;
+		/*border: 1px solid #0005;*/
+		padding: 15px 15px;
+		background: #fff;
+		box-shadow: 0px 10px 5px 0px #f8f8fb;
+	}
+
+	.field_input {
+		margin: 18px 0px;
+	}
+
+	.field_input label {
+		padding-bottom: 15px;
+		font-size: 14px;
+	}
+
+	#submit {
+			color: #fff;
+			background: #00a1ff;
+			border: 0px;
+			cursor: pointer;
+	}
+
+	.field_input input {
+		margin-top: 5px;
+		display: block;
+		width: 350px;
+		height: 40px;
+		outline: none;
+		border: 1px solid #0002;
+		border-radius: 8px;
+		padding: 0px 15px;
+		font-size: 12px;
+
+	}
+
+	.field_input textarea {
+
+		margin-top: 5px;
+		display: block;
+		width: 350px;
+		height: 60px;
+		outline: none;
+		border: 1px solid #0002;
+		border-radius: 8px;
+		padding: 0px 10px;
+		padding-top: 5px;
+		font-size: 16px;
+		resize: none;
+	}
+
+	.field_input input:focus {
+		border: 1px solid #2196f3;
+		transition: 0.35s;
+		background: #fff;
+		color: #2196f3;
+		box-shadow: 2px 5px 10px 0px #0001;
+	}
+
+	#my_picture {
+		display: none;
+	}
+
+	.img_container {
+		width: 250px; height: 250px;
+		border-radius: 8px; border: 1px solid #ccc;
+		overflow: hidden; cursor: pointer;
+		position: relative;
+	}
+
+	.img_container img {
+		width: 100%; height: 100%;
+	}
+
+	.img_container:hover {
+
+	}
+
+	.img_container:hover > .img_container:before{
+		background: #0002;
+	}
+
+	@media only screen and (min-width: 1024px) {
+		.myprofile_panel {
+			width: 100%;
+		}
+
+		.myprofile_field {
+			width: 880px;
+			height: max-content;
+			border-radius: 8px;
+			/*border: 1px solid #0005;*/
+			padding: 40px 40px;
+			background: #fff;
+			box-shadow: 5px 10px 20px 0px #0001;
+		}
+
+		#submit {
+			width: 200px;
+		}
+
+	}
+
+
+</style>
+
+<style type="text/css">
+		.custom-select {
+
+		  position: relative;
+		  font-family: 'Prompt', sans-serif;
+		  width: 350px;
+		  position: relative;
+		  top: 5px;
+
+		}
+
+		.custom-select select {
+		  display: none;
+		  font-family: 'Prompt', sans-serif;
+
+		}
+
+		.select-selected {
+		  background-color: #fff;
+		  font-family: 'Prompt', sans-serif;
+		  border-radius: 8px;
+		  border: 1px solid #0008;
+
+		}
+
+		.select-selected:after {
+		  position: absolute;
+		  font-family: 'Prompt', sans-serif;
+		  content: "";
+		  top: 18px;
+		  right: 10px;
+		  width: 0;
+		  height: 0;
+		  border: 6px solid #0005;
+		  border-color: #0008 transparent transparent transparent;
+
+		}
+
+		.select-selected.select-arrow-active:after {
+			font-family: 'Prompt', sans-serif;
+			border-color: transparent transparent #0008 transparent;
+			top: 9px;
+		}
+
+		.select-items div,.select-selected {
+			font-family: 'Prompt', sans-serif;
+			  color: #0009;
+			  padding: 8px 16px;
+			  border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+			  border: 1px solid #0003;
+			  cursor: pointer;
+
+		}
+
+		.select-items div {
+			font-family: 'Prompt', sans-serif;
+			  color: #0009;
+			  padding: 8px 16px;
+			  border-color: transparent transparent rgba(0, 0, 0, 0) transparent;
+			  border: 0.2px solid #0001;
+			  cursor: pointer;
+
+		}
+
+		.select-items {
+			font-family: 'Prompt', sans-serif;
+			  position: absolute;
+			  border-radius: 8px;
+			  background-color: #fff;
+
+			  top: 100%;
+			  left: 0;
+			  right: 0;
+			  color: #0009;
+			  z-index: 99;
+			  box-shadow: 5px 5px 10px 0px #0001;
+			  border-radius: 8px;
+			  overflow: hidden;
+		}
+
+		.select-hide {
+			font-family: 'Prompt', sans-serif;
+			border-radius: 8px;
+		    display: none;
+		}
+
+		.select-items div:hover, .same-as-selected {
+			font-family: 'Prompt', sans-serif;
+		    background-color: rgba(0, 0, 0, 0.1);
+
+		}
+</style>
+
+
+<div class="myprofile_panel">
+	<div class="myprofile_field" style="position: relative;">
+
+			<div style=" width: 100%;
+    height: 60px;
+    left: 0px;
+    display: flex;
+    top: -14px;
+    color: #fff;
+    font-weight: 00;
+    background: #005287;
+    position: absolute;
+    border-radius: 8px 8px 0px 0px;
+    align-items: center;
+    margin-left: 15;
+    padding-left: 20px; border-top: 4px solid #ffc600;"><h1 style="font-weight: 500;
+    font-size: 21px; ">เพิ่มข้อมูลยาง
+</h1>
+
+	</div>
+		<form action="/tire_add" method="POST" enctype="multipart/form-data">
+
+			<div class="contianer_main_input">
+
+					<div>
+
+						<h1 style="font-size: 20px;font-weight: 500;">ข้อมูลยาง</h1>
+
+
+						<style type="text/css">
+							#section .select-selected {
+								border-radius: 7px 0px 0px 7px;
+								height: 40px;
+
+							}
+						</style>
+
+						<div style="width: 100%;">
+
+					<div class="container_field">
+						{% if session['user_role'] == 'R0001' or session['user_role'] == 'R0002' %}
+						<!-- <div class="field_input" style="display: grid;">
+							<label style="padding-bottom: 5px;">ระบุบริษัท</label>
+							<span style="padding-bottom: 5px; font-size: 12px;">สามารถระบุหลายรายการเพื่อเพิ่มรายการยางให้กับหลายบริษัทตามที่ระบุได้</span>
+							<div id="panel_company">
+
+					    	</div>
+
+						    <div><div class="add_but" onclick="add_panel()" style="font-size: 12px;">เพิ่มรายการบริษัทที่ต้องการเพิ่มยาง+</div></div>
+								<script>
+									var count_pa = 1;
+
+									function delete_panel_company(a) {
+										document.getElementById("company_" + a).remove();
+									}
+
+									function add_panel() {
+									  var paneluser = document.getElementById('panel_company');
+									  var newElement = document.createElement("div");
+									  newElement.style.display = 'flex';
+									  newElement.id = "company_" + count_pa;
+									  var selectElement = document.createElement("select");
+									  selectElement.id = "company_set_" + count_pa;
+									  selectElement.name = "company_set_" + count_pa;
+									  selectElement.placeholder = "กรุณาเลือก...";
+									  selectElement.required = true;
+									  "{% for i in COMPANY_LIST %}"
+									  var optionElement{{ loop.index }} = document.createElement("option");
+									  optionElement{{ loop.index }}.value = "{{ i['company_id'] }}";
+									  optionElement{{ loop.index }}.text = "{{ i['company_name'] }}";
+									  selectElement.appendChild(optionElement{{ loop.index }});
+									  "{% endfor %}"
+
+									  var subElement2 = document.createElement("div");
+									  subElement2.style.display = "flex";
+									  subElement2.style.position = "relative";
+
+									  newElement.appendChild(selectElement);
+									  newElement.appendChild(subElement2);
+
+									  var deleteElement = document.createElement("div");
+									  deleteElement.innerHTML = '<div class="de_but" onclick="delete_panel_company(' + count_pa +')">ลบ</div>';
+									  newElement.appendChild(deleteElement);
+									  paneluser.appendChild(newElement);
+									  count_pa += 1;
+
+									  // Initialize the new select element as a Selectize dropdown
+									  $(selectElement).selectize({
+									    create: true,
+									    sortField: 'text'
+									  });
+									}
+								</script>
+						</div> -->
+						{% endif %}
+					</div>
+
+				</div>
+
+						<div class="field_input">
+							<label>ยี่ห้อ</label>
+							<div style="display:flex;">
+								<select id="tire_brand" name="tire_brand" placeholder="กรุณาเลือก..." required >
+								    <option value="">กรุณาเลือก...</option>
+								    {% for i in BRAND_TIRE_list %}
+										<option value="{{i['brand_tire_id']}}">{{i['brand_tire_name']}}</option>
+									{% endfor %}
+								 </select>
+								 <!-- <div>
+							   	 	<a class="create_order_btn" onclick="add_new_brand()" style="cursor: pointer; margin-top: 5px; margin-left: 5px; width: 70px; height: 40px;"><span>+เพิ่ม</span></a>
+							    </div> -->
+						    </div>
+							 <script type="text/javascript">
+							 	$(document).ready(function () {
+									      var tire_brand = $('#tire_brand').selectize({
+									          sortField: 'text'
+									      });
+								  });
+							 </script>
+						</div>
+
+						<div class="field_input " style="display: none;">
+							<label>รุ่น</label>
+							<input class="contact_field" type="text" name="tire_generation" id="tire_generation" >
+						</div>
+
+						<div class="field_input">
+							<label>ขนาด</label>
+							<div style="display:flex;">
+								<select id="tire_size" name="tire_size" placeholder="กรุณาเลือก..." required >
+								    <option value="">กรุณาเลือก...</option>
+								    {% for i in tire_size_list %}
+										<option value="{{i['tire_size_id']}}">{{i['tire_size']}}</option>
+									{% endfor %}
+								 </select>
+								 <!-- <div>
+							   	 	<a class="create_order_btn" onclick="add_new_brand()" style="cursor: pointer; margin-top: 5px; margin-left: 5px; width: 70px; height: 40px;"><span>+เพิ่ม</span></a>
+							    </div> -->
+						    </div>
+							 <script type="text/javascript">
+							 	$(document).ready(function () {
+									      var tire_size = $('#tire_size').selectize({
+									          sortField: 'text'
+									      });
+								  });
+							 </script>
+						</div>
+
+						<div class="field_input ">
+							<label>ลายยาง</label>
+							<input class="contact_field" type="text" name="tire_identity" id="tire_identity" required>
+						</div>
+
+					</div>
+
+					<div>
+
+						<h1 style="font-size: 20px; visibility: hidden;">S</h1>
+
+						<div class="field_input ">
+							<label>ดอกลึก</label>
+							<input class="contact_field" type="text" name="tire_dive" id="tire_dive" required>
+						</div>
+
+						<div class="field_input " style="display: none;">
+							<label>ราคา</label>
+							<input class="contact_field" type="text" name="tire_price" id="tire_price">
+						</div>
+
+					</div>
+
+				</div>
+
+				<div class="contianer_main_input_imag">
+
+					<div style="margin-left: 0px; width: 100%;">
+
+						<h1 style="font-size: 20px;font-weight: 500;">รูปลายยาง</h1>
+
+						<div class="contianer_main_input_img">
+							<div class="field_input">
+
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg1()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/Product_sample_icon_picture.png') }}" id="img_profile_show1" style="visibility: hidden;">
+								</div>
+								<input type="file" name="tire_pric1" id="tire_pric1" required style="width: 90px; display:none;" onchange="img_uchange1()">
+							</div>
+							<div class="field_input">
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg2()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/Product_sample_icon_picture.png') }}" id="img_profile_show2" style="visibility: hidden;">
+								</div>
+								<input type="file" name="tire_pric2" id="tire_pric2" required style="width: 90px; display:none;" onchange="img_uchange2()">
+							</div>
+							<div class="field_input">
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg3()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/Product_sample_icon_picture.png') }}" id="img_profile_show3" style="visibility: hidden;">
+								</div>
+								<input type="file" name="tire_pric3" id="tire_pric3" required style="width: 90px; display:none;" onchange="img_uchange3()">
+							</div>
+
+						</div>
+
+
+						<script type="text/javascript">
+							function get_upimg1() {
+								document.getElementById('tire_pric1').click();
+							}
+
+							function img_uchange1() {
+								const [file] = document.getElementById('tire_pric1').files;
+								if (file) {
+									document.getElementById('img_profile_show1').style.visibility = 'visible';
+								    document.getElementById('img_profile_show1').src = URL.createObjectURL(file);
+								 }
+							}
+
+							function get_upimg2() {
+								document.getElementById('tire_pric2').click();
+							}
+
+							function img_uchange2() {
+								const [file] = document.getElementById('tire_pric2').files;
+								if (file) {
+									document.getElementById('img_profile_show2').style.visibility = 'visible';
+								    document.getElementById('img_profile_show2').src = URL.createObjectURL(file);
+								 }
+							}
+
+							function get_upimg3() {
+								document.getElementById('tire_pric3').click();
+							}
+
+							function img_uchange3() {
+								const [file] = document.getElementById('tire_pric3').files;
+								if (file) {
+									document.getElementById('img_profile_show3').style.visibility = 'visible';
+								    document.getElementById('img_profile_show3').src = URL.createObjectURL(file);
+								 }
+							}
+
+
+						</script>
+					</div>
+
+					<style type="text/css">
+							.img_container_menu {
+								width: 100%;
+								height: 100%;
+								visibility: hidden;
+								background: #0004;
+								position: absolute;
+								display: flex;
+								justify-content: center;
+								align-items: center;
+
+							}
+							.img_container_menu i {
+								font-size: 30px;
+								color: #fff;
+							}
+							.img_container:hover > .img_container_menu {
+								visibility: visible;
+							}
+
+							.field_input .de_but {
+								margin-top: 5px;
+								display: flex;
+							    justify-content: center;
+							    align-items: center;
+								width: 75px;
+								height: 40px;
+								outline: none;
+								border: 1px solid #ff2222;
+								border-radius: 8px;
+								padding: 0px 15px;
+								color: #434343;
+								background: #ff5050;
+								box-shadow: 2px 5px 10px 0px #0095ff33;
+								font-size: 16px;
+								cursor: pointer;
+								color: #fff;
+								margin-left: 15px;
+
+							}
+
+							.field_input .de_but:hover {
+								transition: 0.35s;
+								background: #ff9b9b;
+								color: #fff;
+								border: 1px solid #0095ff33;
+								box-shadow: 2px 5px 10px 0px #00b8ff5c;
+							}
+
+							.field_input .de_but:active {
+								transition: 0.10s;
+								border: 1px solid #0095ff33;
+								background: #ff5050;
+								color: #fff;
+								box-shadow: 2px 5px 10px 0px #0095ff33;
+							}
+
+							.field_input .add_but {
+								margin-top: 5px;
+								display: flex;
+							    justify-content: center;
+							    align-items: center;
+								width: 260px;
+								height: 40px;
+								outline: none;
+								border: 1px solid #03a9f4;
+								border-radius: 8px;
+								padding: 0px 15px;
+								color: #434343;
+								box-shadow: 2px 5px 10px 0px #0095ff33;
+								font-size: 16px;
+								cursor: pointer;
+
+							}
+
+							.field_input .add_but:hover {
+								transition: 0.35s;
+								background: #00cbff;
+								color: #fff;
+								border: 1px solid #78d5ff;
+								box-shadow: 2px 5px 10px 0px #00b8ff5c;
+							}
+
+							.field_input .add_but:active {
+								transition: 0.10s;
+								border: 1px solid #2196f3;
+								background: #e2f8ff;
+								color: #434343;
+								box-shadow: 2px 5px 10px 0px #0095ff33;
+							}
+
+						</style>
+
+				</div>
+
+				<div class="contianer_main_input_imag">
+
+					<div style="margin-left: 0px; width: 100%;">
+
+						<h1 style="font-size: 20px;font-weight: 500;">รูปมอก.</h1>
+
+						<div class="contianer_main_input_img">
+							<div class="field_input">
+
+								<div class="img_container">
+									<div class="img_container_menu" onclick="get_upimg()">
+										<i class="fas fa-plus"></i>
+									</div>
+									<img src="{{ url_for('static', filename='images/Product_sample_icon_picture.png') }}" id="img_profile_show4" style="visibility: hidden;">
+								</div>
+								<input type="file" name="tire_pric_m" id="tire_pric_m" required style="width: 90px; display:none;" onchange="img_uchange()">
+							</div>
+
+						</div>
+
+
+						<script type="text/javascript">
+							function get_upimg() {
+									document.getElementById('tire_pric_m').click();
+								}
+
+								function img_uchange() {
+									const [file] = document.getElementById('tire_pric_m').files;
+									if (file) {
+										document.getElementById('img_profile_show4').style.visibility = 'visible';
+									    document.getElementById('img_profile_show4').src = URL.createObjectURL(file);
+									 }
+								}
+
+
+						</script>
+					</div>
+
+					<style type="text/css">
+							.img_container_menu {
+								width: 100%;
+								height: 100%;
+								visibility: hidden;
+								background: #0004;
+								position: absolute;
+								display: flex;
+								justify-content: center;
+								align-items: center;
+
+							}
+							.img_container_menu i {
+								font-size: 30px;
+								color: #fff;
+							}
+							.img_container:hover > .img_container_menu {
+								visibility: visible;
+							}
+
+						</style>
+
+				</div>
+
+
+		<div class="field_input">
+			<label style="visibility: hidden;">S</label>
+			<input type="text" name="customer_address" id="customer_address" style="display: none;">
+			<input type="submit" name="submit" id="submit_inp" value="Save" style="display: none;">
+			<input type="button" id="submit" name="" value="Save" onclick="save()">
+		</div>
+
+		</form>
+
+		<script type="text/javascript">
+			function save() {
+				let tire_size = document.getElementById('tire_size').value;
+				let tire_brand = document.getElementById('tire_brand').value;
+				let tire_identity = document.getElementById('tire_identity').value;
+
+				var fd = new FormData();
+
+	            fd.append('tire_size', tire_size);
+	            fd.append('tire_brand', tire_brand);
+	            fd.append('tire_identity', tire_identity);
+
+	            jQuery.ajax({
+	                type: 'POST',
+	                url:"/check_tire",
+	                data: fd,
+	                processData: false, 
+	                contentType: false, 
+	                success: function(data) {
+
+	                	if (data.status != 'Success') {
+	                		alert(data.status);
+	                	} else {
+		                  document.getElementById('loading_page').style.display = 'flex';
+					      setTimeout(function() {
+					            document.getElementById('loading_page').style.display = 'none';
+					            document.getElementById('submit_inp').click();
+					        }, 2000);
+				        }
+	                }
+	            });
+			}
+		</script>
+	</div>
+</div>
+
+
+<style type="text/css">
+	.selectize-control {
+		margin-top: 5px !important;
+
+
+	}
+
+	.selectize-control.single {
+		width: 100% !important;
+	}
+
+	.selectize-control.single .selectize-input, .selectize-control.single .selectize-input input {
+	    display: flex !important;
+	    /* justify-content: center; */
+	    align-items: center !important;
+		padding: 0px !important;
+		padding-left: 15px !important;
+		border-radius: 8px !important;
+		height: 40px !important;
+	}
+
+	.selectize-control.single .selectize-input input {
+		padding-left: 0px !important;
+	}
+
+	.selectize-control.single .selectize-input-active, .selectize-control.single .selectize-input-active input {
+	    display: flex !important;
+	    /* justify-content: center; */
+	    align-items: center !important;
+		padding: 0px !important;
+		height: 15px !important;
+		padding-left: 15px !important;
+		border-radius: 8px !important;
+	}
+			.checkdiesease {
+				background: #0005;
+				width: 80px;
+				height: 30px;
+				border-radius: 25px;
+
+			}
+
+			.btn-view {
+				text-decoration: none;
+				cursor: pointer;
+				padding: 15px;
+				color: #fff;
+				background: #ffbc00;
+				border-radius: 8px;
+				box-shadow: 10px 10px 5px 0px #0001;
+			}
+
+			.btn-view:hover {
+				background: #ffbc00;
+			}
+
+			.member-panel {
+				padding: 15px;
+
+			}
+
+			.tree-view-panel {
+				padding: 25px;
+				height: 80vh;
+   				overflow: hidden;
+   				/*border-bottom: 1px solid #ccc;*/
+			}
+
+			.example .tf-nc {
+			  /* css here */
+
+			}
+
+			.tf-custom .tf-nc:before,
+			.tf-custom .tf-nc:after {
+			  /* css here */
+			}
+
+			.tf-custom li li:before {
+			  /* css here */
+			}
+
+
+			.tf-tree .tf-nc, .tf-tree .tf-node-content {
+			    border: 0.0625em solid #000;
+			    display: inline-block;
+			    padding: 2.5em 3em;
+			    position: relative;
+			}
+
+			.tf-tree * {
+			    box-sizing: border-box;
+			    margin: 0;
+			    padding: 0;
+			}
+
+			.tf-tree {
+			    font-size: 7px;
+			    overflow: auto;
+			    display: flex;
+			    justify-content: center;
+			    align-items: center;
+			}
+
+			.tf-tree li {
+			    align-items: center;
+			    display: flex;
+			    flex-direction: column;
+			    flex-wrap: wrap;
+			    padding: 0 1em;
+			    position: relative;
+			}
+
+			.tf-tree .tf-nc, .tf-tree .tf-node-content {
+			    border: 0.0625em solid #000;
+			    display: inline-block;
+			    padding: 0.5em 1em;
+			    position: relative;
+			}
+
+			.tf-tree ul {
+			    display: inline-flex;
+			}
+
+			.tf-tree li li:last-child:before {
+			    left: auto;
+			    max-width: calc(50% + 0.0625em);
+			    right: calc(50% - 0.03125em);
+			}
+
+			.tf-tree li li:before {
+			    border-top: 0.0625em solid #000;
+			    content: "";
+			    display: block;
+			    height: 0.0625em;
+			    left: -0.03125em;
+			    position: absolute;
+			    top: -1.03125em;
+			    width: 100%;
+			}
+
+			.tf-tree .tf-nc:after, .tf-tree .tf-node-content:after {
+			    top: calc(100% + 0.03125em);
+			}
+
+			.tf-tree .tf-nc:after, .tf-tree .tf-nc:before, .tf-tree .tf-node-content:after, .tf-tree .tf-node-content:before {
+			    border-left: 0.0625em solid #000;
+			    content: "";
+			    display: block;
+			    height: 1em;
+			    left: calc(50% - 0.03125em);
+			    position: absolute;
+			    width: 0.0625em;
+			}
+
+	@media only screen and (min-width: 1024px) {
+		.tf-tree {
+			    font-size: 16px;
+			    overflow: auto;
+			}
+
+
+	}
+
+	.container-show {
+		    table-layout: fixed;
+		    padding: 0px;
+		    padding-right: 0px;
+		    padding-top: 0px;
+		    padding-bottom: 0px;
+		    width: 100%;
+		    text-align: center;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show tbody{
+			height: 10px;
+			overflow: hidden;
+		}
+
+		.container-show tbody tr{
+			background: #fff;
+			color: #393939;
+		}
+
+		.container-show thead th{
+			background: #fff;
+		}
+
+		.container-show thead th{
+			color: #393939; /* #393939*/
+		}
+
+		.container-show th, td {
+			padding: 8px;
+			border: 0.25px solid #e7e8e8;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+			font-family: 'supermarket';
+		}
+
+		.container-show thead tr:nth-child(1) th{
+			background: #00a0b9; /* #fff*/
+			border-radius: 0px 0px 0px 0px;
+			color: #fff; /* #393939 */
+			letter-spacing: 1px;
+		}
+
+		.container-show-sub {
+		    table-layout: fixed;
+		    padding-top: 0px;
+		    width: 100%;
+		    text-align: center;
+		    overflow: hidden;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show-sub tbody{
+			overflow: auto;
+		}
+
+		.container-show-sub tbody tr{
+			/*background: #00d1f1;*/
+			background: #f8f8f880;
+			color: #0008;
+		}
+
+		.container-show-sub tbody tr:nth-child(odd) {
+		    color: #0008;
+		    background: #f1f1f182;
+		    /*background: #ff7a7a;*/
+		}
+
+		.container-show-sub thead tr{
+
+			height: 0px;
+		}
+
+		.container-show-sub thead th{
+			color: #fff;
+		}
+
+		.container-show-sub th, td {
+			padding: 5px;
+			border: 0.25px solid #fff;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+		}
+
+		.container-show-sub td a{
+			font-family: 'supermarket';
+			text-decoration: none;
+			color: #00a0b9;
+			cursor: pointer;
+		}
+
+		.container-show-sub td a:hover{
+			transition: 0.2s;
+			color: #3fe4ff;
+		}
+
+		.table-container {
+			padding: 10px;
+			display: flex;
+
+		}
+
+		@media only screen and (max-width: 1024px) {
+			.container-show {
+			    table-layout: fixed;
+			    padding: 0px;
+			    padding-right: 0px;
+			    padding-top: 0px;
+			    padding-bottom: 0px;
+			    width: 100%;
+			    text-align: center;
+			    border-collapse: separate;
+			    text-indent: initial;
+			    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+			}
+
+			.container-show tbody{
+				height: 10px;
+				overflow: hidden;
+			}
+
+			.container-show tbody tr{
+				background: #fff;
+				color: #393939;
+			}
+
+			.container-show thead th{
+				background: #fff;
+			}
+
+			.container-show thead th{
+				color: #393939; /* #393939*/
+			}
+
+			.container-show th, td {
+				padding: 8px;
+				border: 0.25px solid #e7e8e8;
+				border-collapse: collapse;
+				border-radius: 0px;
+				font-size: 14px;
+				text-decoration: none;
+				font-family: 'supermarket';
+			}
+
+			.container-show thead tr:nth-child(1) th{
+				background: #00a0b9; /* #fff*/
+				border-radius: 0px 0px 0px 0px;
+				color: #fff; /* #393939 */
+				letter-spacing: 1px;
+			}
+
+			.container-show-sub {
+			    table-layout: fixed;
+			    padding-top: 0px;
+			    width: 100%;
+			    text-align: center;
+			    overflow: hidden;
+			    border-collapse: separate;
+			    text-indent: initial;
+			    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+			}
+
+			.container-show-sub tbody{
+				overflow: auto;
+			}
+
+			.container-show-sub tbody tr{
+				/*background: #00d1f1;*/
+				background: #f8f8f880;
+				color: #0008;
+			}
+
+			.container-show-sub tbody tr:nth-child(odd) {
+			    color: #0008;
+			    background: #f1f1f182;
+			    /*background: #ff7a7a;*/
+			}
+
+			.container-show-sub thead tr{
+				height: 0px;
+			}
+
+			.container-show-sub thead th{
+				color: #fff;
+			}
+
+			.container-show-sub th, td {
+				padding: 5px;
+				border: 0.25px solid #fff;
+				border-collapse: collapse;
+				border-radius: 0px;
+				font-size: 13px;
+				text-decoration: none;
+			}
+
+
+			.container-show-sub td a{
+				font-family: 'supermarket';
+				text-decoration: none;
+				color: #00a0b9;
+				cursor: pointer;
+			}
+
+			.container-show-sub td a:hover{
+				transition: 0.2s;
+				color: #3fe4ff;
+			}
+
+			.table-container {
+				padding: 0px;
+				display: flex;
+			}
+
+			.container-btn-bar {
+				padding: 9px;
+				justify-content: flex-end;
+				align-items: center;
+			}
+		}
+
+		.container-btn-bar {
+			padding: 10px;
+			height: 50px;
+			display: flex;
+			width: 100%;
+		}
+
+
+
+		</style>
+
+{% endblock %}

@@ -1,0 +1,851 @@
+{% extends 'base.html' %}
+
+{% block content_1 %}
+
+<div class="container_main">
+	<div class="content_detail_container" >
+		<div class="page_header">
+			<div class="page_title_block">
+				<h1 class="page_title">รายการข้อมูลรถของพนักงาน</h1>
+				<div class="page_subtitle">แสดงรถที่เกี่ยวข้องกับพนักงาน</div>
+			</div>
+		</div>
+		<div class="table">
+					<div class="table-container" style="width: 100%;">
+						<div style="width: 100%;">
+							<table class="table table-bordered responsive display nowrap" width="100%" cellspacing="0" id="myTable_pamm">
+								<thead>
+						  			<tr>
+						                <th width="1%">No.</th>
+										<th width="3%">ทะเบียนรถ</th>
+										<th width="25%">บริษัท</th>
+
+									</tr>
+								</thead>
+								<tbody id="myTable_Expense">
+									{% for i in ALL_CAR_IN_COMPNAY %}
+										<tr>
+											<td>{{loop.index}}</td>
+											<td>{{i['car_registration_number']}}</td>
+											<td>{{i['company_name']}}</td>
+										</tr>
+									{% endfor %}
+
+								</tbody>
+							</table>
+
+						</div>
+					</div>
+
+					<style type="text/css">
+						.btn-action {
+							cursor: pointer;
+							margin-right: 5px;
+							font-size: 18px;
+						}
+
+						.btn-action .tooltiptext {
+						  visibility: hidden;
+						  background-color: black;
+						  color: #fff;
+						  text-align: center;
+						  border-radius: 6px;
+						  padding: 6px 10px;
+						  position: absolute;
+						  z-index: 3;
+						  background: #39393900;
+						  font-weight: normal;
+						  margin-left: -10px;
+					    margin-top: 12px;
+					    max-width: 120px;
+					    max-height: 100px;
+					    display: flex;
+					    white-space: normal;
+						}
+
+						.btn-action:hover .tooltiptext{
+						  visibility: visible;
+						  background: #393939;
+						  transition: 0.25s;
+						}
+
+						.tooltiptext {
+							font-weight: 500;
+							padding-left: 5px;
+						}
+						.active-btn {
+								color: #fff;
+								width: 80px;
+								border: 0px;
+								cursor: auto;
+								pointer-events: none;
+								border-radius: 4px;
+								padding: 10px;
+							}
+
+						.invest-btn {
+								color: #fff;
+								width: 80%;
+								border: 0px;
+								background: #1465ff;
+								cursor: pointer;
+								border-radius: 4px;
+								padding: 10px;
+							}
+
+							.invest-btn:hover {
+								background: #377cff;
+								transition: 0.1s;
+							}
+
+							.invest-btn:active {
+								background: #1465ff;
+								transition: 0.1s;
+							}
+
+						.container-show-sub tbody .td_datetime_open {
+							display: flex;
+							text-align: left;
+						}
+
+						.container-show-sub tbody .td_datetime_open span{
+							font-size: 14px;
+						}
+
+						.container-show-sub tbody .td_datetime_open .div_datetime_open{
+							margin-right: 5px;
+							margin-left: 5px;
+						}
+
+					</style>
+				</div>
+	</div>
+
+
+
+
+
+</div>
+
+
+
+<div class="discard_panel" id="discard_panel" >
+	<script type="text/javascript">
+
+
+
+
+  	function document_delete(iddoc) {
+				document.getElementById('warn_tab2').innerHTML = 'Confirm?';
+
+    		document.getElementById('warn_tab_list_product2').innerHTML = '';
+
+    		document.getElementById('btn_bar_panel2').innerHTML = `<button class="btn_accept" onclick="confirm_cancel('`+ iddoc +`')">ตกลง</button>
+					<button class="btn_cancel" onclick="document.getElementById('discard_panel').style.display = 'none';">ยกเลิก</button>`;
+
+				document.getElementById('discard_panel').style.display = 'flex';
+  	}
+
+  	function confirm_cancel(iddoc) {
+				var fd = new FormData();
+	      fd.append('car_id', iddoc);
+	      jQuery.ajax({
+	          type: 'POST',
+	          url:"/user_inactive",
+	          data: fd,
+	          processData: false,
+	          contentType: false,
+	          success: function(data) {
+	          	if (data.status == 'Success') {
+	          		// 	document.getElementById('discard_panel').style.display = 'none';
+	                // document.getElementById('info_save').style.visibility = "visible";
+	                // setTimeout(function() {
+	                //     document.getElementById('info_save').style.visibility = "hidden";
+	                // }, 1000);
+
+	                window.location.href = '/carslist';
+
+	          	} else {
+
+	          		alert('Fail');
+
+	          	}
+	           }
+	      });
+			}
+
+  </script>
+
+	<div class="discard_container" >
+		<div>
+			<div class="flex_panel" >
+				<h1 class="warn_tab" id="warn_tab2"></h1>
+			</div>
+
+			<div class="flex_panel" >
+				<div id="warn_tab_list_product2"></div>
+			</div>
+
+
+			<div class="btn_bar" id="btn_bar_panel2">
+			</div>
+
+
+		</div>
+
+	</div>
+
+	<style type="text/css">
+		.discard_panel
+		{
+			top: 0px; right: 0px; width: 100vw; height: 100vh; display: none; position: fixed; z-index: 100; background: #0008; justify-content: center; align-items: center;
+		}
+
+		.flex_panel {
+			display: flex;
+		}
+
+		.discard_container {
+			width: 500px; height: auto; background: #fff; box-shadow: 10px 10px 15px 0px #0002; border-radius: 8px; padding: 20px;
+		}
+
+		.warn_tab {
+			font-size: 20px;
+		    display: flex;
+		    font-weight: normal;
+		}
+
+		.btn_bar {
+			display: flex;
+		    justify-content: flex-end;
+		    margin-top: 45px;
+		}
+
+		#warn_tab_list_product {
+			font-size: 16px;
+		}
+
+		.btn_accept {
+				border-radius: 5px;
+			    width: 120px;
+			    height: 40px;
+			    background: #e74c4c;
+			    cursor: pointer;
+			    border: 0px;
+			    color: #fff;
+			    font-size: 14px;
+			}
+
+		.btn_cancel {
+				border-radius: 5px;
+			    width: 120px;
+			    height: 40px;
+			    background: #a8a8a8;
+			    cursor: pointer;
+			    border: 0px;
+			    color: #fff;
+			    margin-left: 15px;
+			}
+	</style>
+</div>
+
+<div class="container_main">
+	<div class="content_detail_container" >
+		<h1 class="header_container">รายการข้อมูลการตรวจสอบรถของพนักงาน
+			<div>
+
+			</div>
+
+			<style type="text/css">
+
+					.import-btn {
+						color: #fff;
+						width: auto;
+						border: 0px;
+						background: #2cc3ff;
+						cursor: pointer;
+						border-radius: 4px;
+						padding: 10px;
+					}
+
+					.import-btn:hover {
+						background: #50cdff;
+						transition: 0.1s;
+					}
+
+					.import-btn:active {
+						background: #2cc3ff;
+						transition: 0.1s;
+					}
+
+				.export-btn {
+						color: #fff;
+						width: 70px;
+						border: 0px;
+						background: #ff7a00;
+						cursor: pointer;
+						border-radius: 4px;
+						padding: 10px;
+					}
+
+					.export-btn:hover {
+						background: #ff902b;
+						transition: 0.1s;
+					}
+
+					.export-btn:active {
+						background: #ff7a00;
+						transition: 0.1s;
+					}
+			</style>
+		</h1>
+		<div class="table">
+					<div class="table-container" style="width: 100%;">
+						<div style="width: 100%;">
+							<table class="table table-bordered responsive display nowrap" width="100%" cellspacing="0" id="myTable_pamm2">
+								<thead>
+						  			<tr>
+										<th width="3%">ทะเบียนรถ</th>
+										<th width="25%">บริษัท</th>
+										<th width="25%">วันที่</th>
+
+									</tr>
+								</thead>
+								<tbody id="myTable_Expense">
+									{% for i in ALL_CAR_CHECK_FROM_USER %}
+										<tr>
+											<td>{{i['car_registration_number']}}</td>
+											<td>{{i['company_name']}}</td>
+											<td>{{i['car_check_log_check_date']}}</td>
+										</tr>
+									{% endfor %}
+
+								</tbody>
+							</table>
+
+						</div>
+					</div>
+
+					<style type="text/css">
+						.btn-action {
+							cursor: pointer;
+							margin-right: 5px;
+							font-size: 18px;
+						}
+
+						.btn-action .tooltiptext {
+						  visibility: hidden;
+						  background-color: black;
+						  color: #fff;
+						  text-align: center;
+						  border-radius: 6px;
+						  padding: 6px 10px;
+						  position: absolute;
+						  z-index: 3;
+						  background: #39393900;
+						  font-weight: normal;
+						  margin-left: -10px;
+					    margin-top: 12px;
+					    max-width: 120px;
+					    max-height: 100px;
+					    display: flex;
+					    white-space: normal;
+						}
+
+						.btn-action:hover .tooltiptext{
+						  visibility: visible;
+						  background: #393939;
+						  transition: 0.25s;
+						}
+
+						.tooltiptext {
+							font-weight: 500;
+							padding-left: 5px;
+						}
+						.active-btn {
+								color: #fff;
+								width: 80px;
+								border: 0px;
+								cursor: auto;
+								pointer-events: none;
+								border-radius: 4px;
+								padding: 10px;
+							}
+
+						.invest-btn {
+								color: #fff;
+								width: 80%;
+								border: 0px;
+								background: #1465ff;
+								cursor: pointer;
+								border-radius: 4px;
+								padding: 10px;
+							}
+
+							.invest-btn:hover {
+								background: #377cff;
+								transition: 0.1s;
+							}
+
+							.invest-btn:active {
+								background: #1465ff;
+								transition: 0.1s;
+							}
+
+						.container-show-sub tbody .td_datetime_open {
+							display: flex;
+							text-align: left;
+						}
+
+						.container-show-sub tbody .td_datetime_open span{
+							font-size: 14px;
+						}
+
+						.container-show-sub tbody .td_datetime_open .div_datetime_open{
+							margin-right: 5px;
+							margin-left: 5px;
+						}
+
+					</style>
+				</div>
+	</div>
+</div>
+
+
+<script type="text/javascript">
+	$(document).ready(function() {
+	    $('#myTable_pamm').DataTable( {
+	    	"searching": true,
+	        "scrollY": "300px",
+	        "scrollX": true,
+	        "responsive": true,
+	        "autoWidth": false,
+	    });
+
+	    $('#myTable_pamm2').DataTable({
+            "searching": true,
+            "scrollY": "300px",
+            "scrollX": true,
+            "responsive": true,
+            "autoWidth": false,
+        });
+
+
+	});
+
+
+
+
+
+	function copy_to_clipbroad() {
+	  var copyText = document.getElementById("referal_code");
+
+	  copyText.select();
+	  copyText.setSelectionRange(0, 99999);
+
+	  navigator.clipboard.writeText(copyText.value.replace('Referal Code. : ', ''));
+
+	}
+</script>
+
+
+<style type="text/css">
+	.container_graph {
+		display: flex; justify-content: center; width: 100%;
+	}
+	.container_main {
+		display: flex; justify-content: center; width: 100%; padding: 20px; padding-bottom: 10px;
+	}
+
+	.content_detail_container {
+		width: 100%; border-radius: 10px; overflow: hidden;
+    box-shadow: 5px 5px 15px 5px #0001; padding-top: 20px;
+    background: #fff; min-height: 550px;
+	}
+
+	.header_container {
+		font-weight: normal;
+	    padding-left: 22px;
+	    padding-right: 22px;
+	    font-size: 18px;
+	    height: 50px;
+	    display: flex;
+	    position: relative;
+	    align-items: center;
+	    justify-content: space-between;
+	    top: -21px;
+	    background: #fdfdfd;
+	    color: #007eff;
+	    box-shadow: 0px 2px 12px 1px #0000000f;
+	}
+
+	.checkbox_input_container {
+		margin-top: 0px;
+		margin-left: 0px;
+		display: flex;
+		align-items: center;
+	}
+
+	.checkbox_input_container .box_check {
+		display: block;
+	}
+
+	.checkbox_input_container .box_header {
+		display: flex;
+		align-items: center;
+
+		margin-bottom: 0px;
+	}
+
+	.checkbox_input_container .box_child {
+		display: flex;
+		align-items: center;
+		margin-left: 0px;
+		margin-bottom: 0px;
+	}
+
+	.checkbox_input_container li {
+		width: 100%;
+		list-style: none;
+		display: flex;
+		align-items: center;
+	}
+
+	.checkbox_input_container .checkbox_inputs {
+		width: 25px;
+		height: 25px;
+		box-shadow: 0px 0px 0px 0px #0000;
+		margin-right: 10px;
+	}
+
+	.checkbox_input_container .checkbox_inputs:hover {
+		cursor: pointer;
+		box-shadow: 0px 0px 0px 0px #0000;
+	}
+
+	.checkbox_input_container .box_child label {
+		padding: 0px;
+		cursor: pointer;
+	}
+
+
+	.checkbox_input_container .box_header label {
+		padding: 0px;
+		cursor: pointer;
+	}
+
+	.checkbox_input_container .price_inputs {
+		width: 150px;
+		margin-left: 15px;
+	}
+
+
+	/* DATA TABLE */
+
+	.dataTables_wrapper .dataTables_paginate .paginate_button {
+			background: #59cdfc;
+			color: #fff !important;
+			border: 0px;
+			padding: 6px 12px !important;
+		}
+
+		.dataTables_wrapper .dataTables_paginate .paginate_button.current, .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+			background: #00a9f4;
+			color: #fff !important;
+			border: 0px;
+			padding: 6px 12px !important;
+			font-size: 12px !important;
+		}
+
+		/*.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+			background-color: #43c3fc !important;
+			background: #43c3fc !important;
+			border: 0 !important;
+		}
+		*/
+		.dataTables_wrapper .dataTables_paginate .paginate_button.disabled, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active  {
+			font-size: 12px !important;
+			color: #989898 !important;
+
+		}
+
+		.dataTables_wrapper .dataTables_paginate .paginate_button.disabled, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover, .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:active {
+			font-size: 12px !important;
+		}
+
+		.dataTables_wrapper .dataTables_filter input {
+			outline: none;
+		}
+
+		.dataTables_wrapper .dataTables_length select {
+			outline: none;
+		    padding: 2px !important;
+		    border: 1px solid #0093b3;
+		    border-radius: 3px;
+		    padding: 5px;
+		    background-color: #0093b3;
+		    color: #fff;
+		    padding: 4px;
+		    cursor: pointer;
+		}
+
+		.dataTables_wrapper .dataTables_info {
+			font-size: 12px !important;
+		}
+
+
+		.dataTables_wrapper .dataTables_scroll div.dataTables_scrollBody {
+			overflow-y: scroll !important;
+		}
+		.panel_container {
+			width: 100%;
+			height: auto;
+			padding: 15px 25px;
+			padding-top: 30px;
+		}
+
+		.dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate {
+			font-size: 12px !important;
+		}
+
+		.dataTables_length label {
+			font-size: 12px !important;
+		}
+
+
+
+		table.dataTable thead th, table.dataTable thead td {
+			padding: 10px 18px;
+	    		border-bottom: 0px !important;
+			}
+
+		.dataTables_scrollHeadInner {
+			width: 99.75% !important;
+		}
+
+
+
+		.dataTable {
+			width: 99.75% !important;
+		}
+
+
+		table.dataTable thead th, table.dataTable thead td {
+			max-width: 150.363px !important;
+		}
+
+
+		/*table.dataTable thead th {
+			width: 165.9px !important;
+		}*/
+
+	.container_graph {
+		display: flex; justify-content: center; width: 100%;
+	}
+	.container_main {
+		display: flex; justify-content: center; width: 100%; padding: 20px; padding-bottom: 10px;
+	}
+
+	.container-show {
+		    table-layout: fixed;
+		    padding: 0px;
+		    padding-right: 0px;
+		    padding-top: 0px;
+		    padding-bottom: 0px;
+		    width: 100%;
+		    text-align: center;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show tbody{
+			height: 10px;
+			overflow: hidden;
+		}
+
+		.container-show tbody tr{
+			background: #fff;
+			color: #393939;
+		}
+
+		.container-show thead th{
+			background: #fff;
+		}
+
+		.container-show thead th{
+			color: #393939; /* #393939*/
+		}
+
+		.container-show th, td {
+			padding: 8px;
+			border: 0.25px solid #e7e8e8;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+			font-family: 'supermarket';
+		}
+
+		.container-show thead tr:nth-child(1) th{
+			background: #00a0b9; /* #fff*/
+			border-radius: 0px 0px 0px 0px;
+			color: #fff; /* #393939 */
+			letter-spacing: 1px;
+		}
+
+		.container-show-sub {
+		    table-layout: fixed;
+		    padding-top: 0px;
+		    width: 100%;
+		    text-align: center;
+		    overflow: hidden;
+		    border-collapse: separate;
+		    text-indent: initial;
+		    border-spacing: 0px /*border-spacing: 20px;*/ /*margin-left: auto; margin-right: auto;*/;
+		}
+
+		.container-show-sub tbody{
+			overflow: auto;
+		}
+
+		/*.container-show-sub tbody tr{
+			background: #f8f8f880;
+			color: #0008;
+		}
+
+		.container-show-sub tbody tr:nth-child(odd) {
+		    color: #0008;
+		    background: #f1f1f182;
+		}*/
+
+		.container-show-sub tbody tr{
+			/*background: #00d1f1;*/
+			background: #233144 !important;
+			color: #fff;
+		}
+
+		.container-show-sub tbody tr:nth-child(odd) {
+		    color: #fff;
+		    background: #f1f1f182;
+		    /*background: #ff7a7a;*/
+		}
+
+		.container-show-sub thead tr{
+
+			height: 0px;
+		}
+
+		.container-show-sub thead th{
+			background: #233144;
+			font-size: 14px;
+    		font-weight: 500 !important;
+			color: #fff;
+			font-family: 'Prompt', sans-serif;
+		}
+
+		.container-show-sub th, td {
+			padding: 5px;
+			border: 0.25px solid #fff;
+			border-collapse: collapse;
+			border-radius: 0px;
+			font-size: 16px;
+			text-decoration: none;
+		}
+
+		.container-show-sub td a{
+			font-family: 'supermarket';
+			text-decoration: none;
+			color: #00a0b9;
+			cursor: pointer;
+		}
+
+		.container-show-sub td a:hover{
+			transition: 0.2s;
+			color: #3fe4ff;
+		}
+
+		.table-container {
+			padding: 10px;
+			padding-top: 0px;
+			display: flex;
+
+		}
+</style>
+
+<style type="text/css">
+	:root {
+		--brand-900: #061e6c;
+		--brand-700: #0b2e8c;
+		--brand-500: #1f6bff;
+		--brand-200: #cfe2ff;
+		--brand-100: #eef5ff;
+		--text-900: #0f1f3d;
+		--text-600: #5b6b8a;
+	}
+
+	.content_detail_container {
+		background: linear-gradient(180deg, #f6f9ff 0%, #ffffff 45%);
+	}
+
+	.page_header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 18px 22px 8px 22px;
+	}
+
+	.page_title {
+		margin: 0;
+		font-size: 20px;
+		font-weight: 700;
+		color: var(--text-900);
+	}
+
+	.page_subtitle {
+		margin-top: 6px;
+		font-size: 12px;
+		color: var(--text-600);
+	}
+
+	.table-container {
+		padding: 8px 20px 24px 20px;
+	}
+
+	table.dataTable thead th {
+		background: #f0f6ff;
+		color: #1d3b72;
+		font-weight: 600;
+		border-bottom: 0px !important;
+	}
+
+	table.dataTable tbody tr {
+		background: #ffffff;
+	}
+
+	table.dataTable tbody td {
+		border-color: #e7eefc;
+	}
+
+	.btn-action i {
+		width: 34px;
+		height: 34px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 10px;
+		background: #e8f1ff;
+		color: #1f6bff;
+	}
+
+	@media only screen and (max-width: 720px) {
+		.page_header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 12px;
+		}
+	}
+</style>
+
+
+{% endblock %}
